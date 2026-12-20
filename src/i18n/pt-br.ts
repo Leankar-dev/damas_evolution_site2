@@ -1,4 +1,22 @@
 export const ptBr = {
+  meta: {
+    home: {
+      title: 'Damas Evolution: damas brasileiras no celular',
+      description: 'Damas brasileiras para Android, de graça: jogue contra a IA em três níveis ou a dois no mesmo aparelho. Treine as regras aqui no site.',
+    },
+    rules: {
+      title: 'Regras das damas brasileiras | Damas Evolution',
+      description: 'Como jogar damas brasileiras: movimento, captura obrigatória, lei da maioria, promoção, dama voadora, vitória e empate, com diagramas.',
+    },
+    faq: {
+      title: 'Perguntas frequentes | Damas Evolution',
+      description: 'Respostas sobre o Damas Evolution: requisitos, regras, níveis da IA, tabuleiro 2D e 3D, estatísticas, idiomas, anúncios e privacidade.',
+    },
+    support: {
+      title: 'Suporte | Damas Evolution',
+      description: 'Fale com o suporte do Damas Evolution por e-mail. Veja o que informar: aparelho, versão do Android, versão do app e o que aconteceu.',
+    },
+  },
   a11y: {
     skipToContent: 'Pular para o conteúdo',
     appHome: 'Damas Evolution, página inicial',

@@ -1,0 +1,20 @@
+---
+import type { PageMetadata } from '@/lib/seo';
+
+interface Props {
+  metadata: PageMetadata;
+}
+
+const { title, description, siteName, canonical, alternates, ogLocale, ogAlternateLocales } = Astro.props.metadata;
+---
+
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={ogLocale} />
+{ogAlternateLocales.map((code) => <meta property="og:locale:alternate" content={code} />)}

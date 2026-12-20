@@ -1,6 +1,24 @@
 import type { Dictionary } from './pt-br';
 
 export const fr: Dictionary = {
+  meta: {
+    home: {
+      title: 'Damas Evolution\u00a0: les dames brésiliennes sur mobile',
+      description: 'Les dames brésiliennes sur Android, gratuitement\u00a0: affrontez l’IA sur trois niveaux ou jouez à deux sur le même appareil. Testez les règles ici.',
+    },
+    rules: {
+      title: 'Règles des dames brésiliennes | Damas Evolution',
+      description: 'Comment jouer aux dames brésiliennes\u00a0: déplacement, prise obligatoire et majoritaire, promotion, dame volante, victoire et égalité.',
+    },
+    faq: {
+      title: 'Questions fréquentes | Damas Evolution',
+      description: 'Réponses sur Damas Evolution\u00a0: configuration, règles, niveaux de l’IA, plateau 2D et 3D, statistiques, langues, publicités et confidentialité.',
+    },
+    support: {
+      title: 'Assistance | Damas Evolution',
+      description: 'Contactez l’assistance de Damas Evolution par e-mail. Indiquez l’appareil, la version d’Android, celle de l’application et ce qui s’est passé.',
+    },
+  },
   a11y: {
     skipToContent: 'Aller au contenu',
     appHome: 'Damas Evolution, accueil',

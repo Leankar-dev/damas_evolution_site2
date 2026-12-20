@@ -48,6 +48,7 @@ npx playwright install
 | `npm run preview` | serve o que está em `dist/` |
 | `npm test` | testes de unidade |
 | `npm run test:e2e` | testes no Chromium, Firefox e WebKit; rode `npm run build` antes |
+| `npm run review` | gera em `docs/REVISAO_<idioma>.md` a planilha de revisão dos textos, mantendo o que já foi anotado |
 
 O endereço público do site vem da variável `SITE_URL`. Sem ela, o build usa `http://localhost:4321`; no GitHub Actions, o build falha.
 

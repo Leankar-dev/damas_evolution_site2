@@ -2,7 +2,6 @@
 import Board from '@/components/ui/Board.astro';
 import Disclosure from '@/components/ui/Disclosure.astro';
 import { ruleDiagrams } from '@/config/scenes';
-import { site } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { getDictionary, getLocalePaths, localizedPath } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -29,7 +28,7 @@ const endingLimits = [2, 5, 5, 5, 5, 5];
 const linkClass = 'inline-flex min-h-[44px] items-center underline-offset-4 hover:underline';
 ---
 
-<BaseLayout locale={locale} page="rules" title={`${t.rules.pageTitle} | ${site.name}`}>
+<BaseLayout locale={locale} page="rules">
   <div class="container-page grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-6 py-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:py-16">
     <div class="grid gap-3 lg:col-span-2">
       <h1>{t.rules.pageTitle}</h1>

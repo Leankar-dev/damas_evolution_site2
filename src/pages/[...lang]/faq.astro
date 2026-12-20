@@ -1,6 +1,5 @@
 ---
 import Disclosure from '@/components/ui/Disclosure.astro';
-import { site } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { getDictionary, getLocalePaths } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -16,7 +15,7 @@ const categories = Object.entries(t.faq.categories).map(([key, category]) => ({
 }));
 ---
 
-<BaseLayout locale={locale} page="faq" title={`${t.faq.title} | ${site.name}`}>
+<BaseLayout locale={locale} page="faq">
   <div class="container-page grid grid-cols-[minmax(0,1fr)] gap-6 py-8 lg:py-16">
     <h1>{t.faq.title}</h1>
     <nav aria-label={t.common.index}>

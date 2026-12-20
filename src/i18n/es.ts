@@ -1,6 +1,24 @@
 import type { Dictionary } from './pt-br';
 
 export const es: Dictionary = {
+  meta: {
+    home: {
+      title: 'Damas Evolution: damas brasileñas en tu móvil',
+      description: 'Damas brasileñas para Android, gratis: juega contra la IA en tres niveles o entre dos en el mismo dispositivo. Practica las reglas en la web.',
+    },
+    rules: {
+      title: 'Reglas de las damas brasileñas | Damas Evolution',
+      description: 'Cómo se juega a las damas brasileñas: movimiento, captura obligatoria, ley de la mayoría, coronación, dama voladora, victoria y empate.',
+    },
+    faq: {
+      title: 'Preguntas frecuentes | Damas Evolution',
+      description: 'Respuestas sobre Damas Evolution: requisitos, reglas, niveles de la IA, tablero 2D y 3D, estadísticas, idiomas, anuncios y privacidad.',
+    },
+    support: {
+      title: 'Soporte | Damas Evolution',
+      description: 'Escribe por correo al soporte de Damas Evolution. Incluye el dispositivo, la versión de Android, la versión de la app y lo que pasó.',
+    },
+  },
   a11y: {
     skipToContent: 'Saltar al contenido',
     appHome: 'Damas Evolution, página de inicio',

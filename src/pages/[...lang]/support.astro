@@ -11,7 +11,7 @@ const t = getDictionary(locale);
 const mailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent(t.support.subject)}`;
 ---
 
-<BaseLayout locale={locale} page="support" title={`${t.support.title} | ${site.name}`}>
+<BaseLayout locale={locale} page="support">
   <div class="container-page grid grid-cols-[minmax(0,1fr)] justify-items-start gap-5 py-8 lg:py-16">
     <h1>{t.support.title}</h1>
     <p class="max-w-[60ch]">{t.support.intro}</p>

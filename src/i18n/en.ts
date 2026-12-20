@@ -1,6 +1,24 @@
 import type { Dictionary } from './pt-br';
 
 export const en: Dictionary = {
+  meta: {
+    home: {
+      title: 'Damas Evolution: Brazilian checkers on your phone',
+      description: 'Free Brazilian checkers for Android: play the AI on three levels or with a friend on one device. Practice the rules right here on the site.',
+    },
+    rules: {
+      title: 'Brazilian checkers rules | Damas Evolution',
+      description: 'How to play Brazilian checkers: movement, mandatory capture, majority rule, promotion, flying king, winning and draws, with diagrams.',
+    },
+    faq: {
+      title: 'Frequently asked questions | Damas Evolution',
+      description: 'Answers about Damas Evolution: requirements, rules, AI levels, 2D and 3D boards, statistics, languages, ads and privacy.',
+    },
+    support: {
+      title: 'Support | Damas Evolution',
+      description: 'Contact Damas Evolution support by email. See what to include: your device, Android version, app version and what happened.',
+    },
+  },
   a11y: {
     skipToContent: 'Skip to content',
     appHome: 'Damas Evolution, home page',

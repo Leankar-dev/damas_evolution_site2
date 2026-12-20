@@ -1,6 +1,24 @@
 import type { Dictionary } from './pt-br';
 
 export const it: Dictionary = {
+  meta: {
+    home: {
+      title: 'Damas Evolution: la dama brasiliana sul telefono',
+      description: 'Dama brasiliana per Android, gratis: sfida l’IA su tre livelli o giocate in due sullo stesso dispositivo. Allenati con le regole sul sito.',
+    },
+    rules: {
+      title: 'Regole della dama brasiliana | Damas Evolution',
+      description: 'Come si gioca a dama brasiliana: movimento, presa obbligatoria, legge della maggioranza, promozione, dama volante, vittoria e pareggio.',
+    },
+    faq: {
+      title: 'Domande frequenti | Damas Evolution',
+      description: 'Risposte su Damas Evolution: requisiti, regole, livelli dell’IA, scacchiera 2D e 3D, statistiche, lingue, annunci e privacy.',
+    },
+    support: {
+      title: 'Assistenza | Damas Evolution',
+      description: 'Scrivi all’assistenza di Damas Evolution. Indica il dispositivo, la versione di Android, la versione dell’app e cosa è successo.',
+    },
+  },
   a11y: {
     skipToContent: 'Vai al contenuto',
     appHome: 'Damas Evolution, pagina iniziale',

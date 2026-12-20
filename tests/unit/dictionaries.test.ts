@@ -26,3 +26,24 @@ describe.each(locales)('%s dictionary', (locale) => {
     expect(getDictionary(locale).header.languageButton.startsWith(`${localeMeta[locale].short}, `)).toBe(true);
   });
 });
+
+const texts = (locale: Parameters<typeof getDictionary>[0]) => flatten(getDictionary(locale)).map(([, text]) => text);
+const count = (text: string, mark: string) => text.split(mark).length - 1;
+
+describe('typography', () => {
+  it.each(locales)('%s uses curly quotes', (locale) => {
+    expect(texts(locale).filter((text) => text.includes('"'))).toEqual([]);
+  });
+
+  it('keeps French punctuation and guillemets on the same line as their words', () => {
+    expect(texts('fr').filter((text) => /(^|[^\u00a0\u202f])[?!:;»]|«(?![\u00a0\u202f])/.test(text))).toEqual([]);
+  });
+
+  it('opens every Spanish question and exclamation', () => {
+    const unbalanced = texts('es').filter(
+      (text) => count(text, '¿') !== count(text, '?') || count(text, '¡') !== count(text, '!'),
+    );
+
+    expect(unbalanced).toEqual([]);
+  });
+});
