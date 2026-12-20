@@ -39,6 +39,7 @@ export const fr: Dictionary = {
     screensInPortuguese: 'Les écrans et la vidéo sont en portugais.',
     ctaTitle: 'Téléchargez l’application',
     ctaText: 'Gratuite, avec publicités, pour Android 7.0 ou version ultérieure.',
+    index: 'Sommaire',
   },
   hero: {
     title: 'Les dames brésiliennes sur votre téléphone',
@@ -107,6 +108,7 @@ export const fr: Dictionary = {
     right: 'Coup juste',
     finishedTitle: 'Vous avez réussi les six',
     finishedText: 'Jouez maintenant une partie dans l’application.',
+    seeRule: 'Voir la règle',
   },
   board: {
     squareEmpty: '{square}, vide',
@@ -142,6 +144,89 @@ export const fr: Dictionary = {
     king: 'La dame se déplace et prend à distance, en diagonale.',
     caption: 'Aux rouges de jouer. Le chemin c3, e5, c7 prend deux pions\u00a0; l’autre, un seul.',
     more: 'Voir toutes les règles',
+    pageTitle: 'Règles des dames brésiliennes',
+    intro: 'Voici comment Damas Evolution se joue. Les diagrammes sont vérifiés par un moteur qui suit les mêmes règles que l’application.',
+    practice: 'S’entraîner aux règles',
+    sections: {
+      board: {
+        title: 'Plateau, pions et premier joueur',
+        text: [
+          'Le plateau compte 8×8 cases et seules les cases foncées sont utilisées. La case en bas à gauche est foncée.',
+          'Chaque camp commence avec 12 pions. Les rouges commencent.',
+          'Dans la barre de tour, l’application appelle les camps «\u00a0Claires\u00a0» (rouges) et «\u00a0Foncées\u00a0» (bleus). Au résultat, «\u00a0rouges\u00a0» et «\u00a0bleus\u00a0».',
+        ],
+        caption: 'Position de départ.',
+      },
+      movement: {
+        title: 'Déplacement',
+        text: [
+          'Le pion avance d’une case en diagonale, toujours vers l’avant, sur une case libre.',
+        ],
+        caption: 'Le pion en c3 peut aller en b4 ou d4.',
+      },
+      capture: {
+        title: 'Prise',
+        text: [
+          'La prise est obligatoire\u00a0: quand il y en a une, pas de déplacement simple.',
+          'Le pion saute le pion adverse voisin et se pose sur la case libre juste derrière, en avant ou en arrière.',
+          'Si le même pion peut prendre à nouveau après le saut, le coup continue. Les pièces prises sont retirées à la fin du coup, et aucune n’est sautée deux fois.',
+        ],
+        caption: 'c3 saute d4, arrive en e5 et saute f4 en arrière jusqu’à g3.',
+      },
+      majority: {
+        title: 'Prise majoritaire',
+        text: [
+          'S’il y a plusieurs chemins, il faut choisir celui qui prend le plus de pièces.',
+          'Seul le nombre compte\u00a0: une dame ne vaut pas plus qu’un pion. À nombre égal, vous choisissez.',
+        ],
+      },
+      promotion: {
+        title: 'Promotion en dame',
+        text: [
+          'Le pion qui termine son coup sur la dernière rangée devient dame.',
+          'S’il ne fait que passer par cette rangée au milieu d’une rafle, il reste pion.',
+        ],
+        caption: 'b6 saute c7, passe par d8 et saute e7 jusqu’à f6. Il n’est pas promu.',
+      },
+      flyingKing: {
+        title: 'Dame volante',
+        text: [
+          'La dame se déplace d’autant de cases libres qu’elle veut, sur les quatre diagonales.',
+          'Elle prend à distance et se pose sur n’importe quelle case libre derrière la pièce prise, à condition de prendre le maximum.',
+        ],
+        caption: 'La dame en a1 prend d4 et peut se poser en e5, f6, g7 ou h8.',
+      },
+      win: {
+        title: 'Victoire',
+        text: [
+          'On gagne quand l’adversaire ne peut plus jouer\u00a0: plus de pions, ou tous bloqués.',
+        ],
+        caption: 'Aux bleus de jouer. Le pion en h8 n’a nulle part où aller\u00a0: les rouges gagnent.',
+      },
+      draws: {
+        title: 'Égalité',
+        text: [
+          'L’égalité est automatique\u00a0; on ne peut pas la proposer. Il y a trois cas.',
+        ],
+        caption: 'Dame contre dame\u00a0: égalité si personne ne gagne en 2 coups de chaque joueur.',
+      },
+    },
+    cases: [
+      'Sans progrès\u00a0: 20 coups de chaque joueur sans prise et sans déplacer de pion.',
+      'Répétition\u00a0: la même position, avec le même joueur au trait, pour la troisième fois. Pas forcément de suite.',
+      'Finale courte\u00a0: l’une des finales du tableau qui n’est pas tranchée à temps.',
+    ],
+    tableEnding: 'Finale',
+    tableLimit: 'Limite, en coups de chaque joueur',
+    endings: [
+      'Dame contre dame',
+      '2 dames contre 1 dame',
+      'Dame et pion contre dame',
+      'Dame et pion contre dame et pion',
+      '2 dames contre 2 dames',
+      '3 pièces, dont au moins 1 dame, contre une dame seule sur la grande diagonale',
+    ],
+    endingsNote: 'Le décompte commence à l’apparition de la finale et repart si le type de finale change, par exemple quand la dame seule quitte la grande diagonale.',
   },
   privacy: {
     title: 'Confidentialité dans l’application',
@@ -250,13 +335,169 @@ export const fr: Dictionary = {
     invite: 'Une erreur, une idée ou envie de parler de dames\u00a0? Écrivez-moi.',
   },
   faq: {
-    title: 'Questions rapides',
-    internetQuestion: 'Faut-il internet\u00a0?',
-    internetAnswer: 'Pas pour jouer. La connexion sert aux publicités.',
-    adsQuestion: 'Y a-t-il des publicités\u00a0?',
-    adsAnswer: 'Seulement si vous les acceptez. Vous pouvez changer d’avis dans Paramètres > Publicités.',
-    captureQuestion: 'La prise est-elle obligatoire\u00a0?',
-    captureAnswer: 'Oui. Quand il y a une prise, pas de déplacement simple.',
+    title: 'Questions fréquentes',
+    quickTitle: 'Questions rapides',
     more: 'Voir toutes les questions',
+    categories: {
+      install: {
+        title: 'Installation',
+        items: {
+          android: {
+            question: 'Quelle version d’Android faut-il\u00a0?',
+            answer: 'Android 7.0 ou version ultérieure.',
+          },
+          price: {
+            question: 'Est-ce gratuit\u00a0?',
+            answer: 'Oui. L’application est gratuite et sans achats intégrés. Il y a des publicités si vous les acceptez.',
+          },
+          internet: {
+            question: 'Faut-il internet\u00a0?',
+            answer: 'Pas pour jouer. La connexion sert aux publicités.',
+          },
+        },
+      },
+      gameRules: {
+        title: 'Règles',
+        items: {
+          mandatory: {
+            question: 'La prise est-elle obligatoire\u00a0?',
+            answer: 'Oui. Quand il y a une prise, pas de déplacement simple.',
+          },
+          paths: {
+            question: 'Avec deux chemins de prise, lequel choisir\u00a0?',
+            answer: 'Celui qui prend le plus de pièces. À nombre égal, vous choisissez.',
+          },
+          backward: {
+            question: 'Le pion prend-il en arrière\u00a0?',
+            answer: 'Oui. Il n’avance que vers l’avant, mais prend sur les quatre diagonales.',
+          },
+          king: {
+            question: 'Quand le pion devient-il dame\u00a0?',
+            answer: 'Quand le coup se termine sur la dernière rangée.',
+          },
+          draw: {
+            question: 'Quand y a-t-il égalité\u00a0?',
+            answer: 'Après 20 coups de chaque joueur sans prise ni déplacement de pion, à la troisième répétition d’une position, ou dans une finale courte qui dépasse sa limite.',
+          },
+        },
+      },
+      modes: {
+        title: 'Modes et IA',
+        items: {
+          two: {
+            question: 'Peut-on jouer à deux\u00a0?',
+            answer: 'Oui, à deux sur le même appareil.',
+          },
+          levels: {
+            question: 'Quels sont les niveaux\u00a0?',
+            answer: 'Facile, Moyen et Difficile, à choisir avant la partie.',
+          },
+          first: {
+            question: 'Qui commence\u00a0?',
+            answer: 'Les rouges. Contre l’IA, vous jouez les rouges.',
+          },
+          abandoned: {
+            question: 'Une partie abandonnée est-elle enregistrée\u00a0?',
+            answer: 'Non. Elle est supprimée.',
+          },
+        },
+      },
+      views: {
+        title: 'Plateau',
+        items: {
+          switch: {
+            question: 'Comment passer de la 2D à la 3D\u00a0?',
+            answer: 'Dans Paramètres, activez ou désactivez «\u00a0Plateau 3D\u00a0».',
+          },
+        },
+      },
+      stats: {
+        title: 'Statistiques',
+        items: {
+          recorded: {
+            question: 'Qu’est-ce qui est enregistré\u00a0?',
+            answer: 'Parties, victoires, taux de victoire, moyenne de coups, série actuelle et meilleure série, chiffres par mode et par difficulté, et les 10 dernières parties.',
+          },
+          twoPlayers: {
+            question: 'Les parties à deux comptent-elles dans le taux de victoire\u00a0?',
+            answer: 'Non. Les victoires, le taux et les séries ne comptent que les parties contre l’IA.',
+          },
+          clear: {
+            question: 'Comment effacer l’historique\u00a0?',
+            answer: 'Dans Statistiques, touchez «\u00a0Effacer l’historique\u00a0». C’est irréversible.',
+          },
+        },
+      },
+      languages: {
+        title: 'Langues',
+        items: {
+          available: {
+            question: 'Quelles langues l’application propose-t-elle\u00a0?',
+            answer: 'Portugais, anglais, espagnol, français et italien.',
+          },
+          change: {
+            question: 'Comment changer de langue\u00a0?',
+            answer: 'Dans Paramètres > Langue. Par défaut, l’application suit la langue de l’appareil.',
+          },
+        },
+      },
+      ads: {
+        title: 'Publicités et confidentialité',
+        items: {
+          has: {
+            question: 'Y a-t-il des publicités\u00a0?',
+            answer: 'Seulement si vous les acceptez. Vous pouvez changer d’avis dans Paramètres > Publicités.',
+          },
+          where: {
+            question: 'Où apparaissent les publicités\u00a0?',
+            answer: 'Sur le menu d’accueil, sur l’écran des statistiques et en quittant l’écran de résultat. Aucune n’apparaît pendant la partie.',
+          },
+          refuse: {
+            question: 'Puis-je refuser les publicités\u00a0?',
+            answer: 'Oui. Si vous refusez, l’application ne démarre pas le service publicitaire et le jeu fonctionne normalement.',
+          },
+          change: {
+            question: 'Comment changer mon choix sur les publicités\u00a0?',
+            answer: 'Dans Paramètres, à l’option Publicités.',
+          },
+          account: {
+            question: 'Faut-il créer un compte\u00a0?',
+            answer: 'Non. L’application n’a ni inscription ni connexion.',
+          },
+        },
+      },
+      help: {
+        title: 'Assistance',
+        items: {
+          report: {
+            question: 'Comment signaler un problème\u00a0?',
+            answer: 'Écrivez à l’assistance avec le modèle de l’appareil, la version d’Android, la version de l’application et ce qui s’est passé.',
+          },
+          version: {
+            question: 'Où voir la version de l’application\u00a0?',
+            answer: 'Dans Paramètres, à la section À propos.',
+          },
+        },
+      },
+    },
+  },
+  support: {
+    title: 'Assistance',
+    intro: 'Avant d’écrire, regardez si la réponse figure déjà dans les questions fréquentes.',
+    faqLink: 'Voir les questions fréquentes',
+    includeTitle: 'À indiquer dans votre message',
+    include: [
+      'Le modèle de votre appareil.',
+      'La version d’Android.',
+      'La version de l’application (Paramètres > À propos).',
+      'Ce que vous avez fait et ce qui s’est passé.',
+    ],
+    button: 'Écrire à l’assistance',
+    subject: 'Assistance Damas Evolution',
+  },
+  notFound: {
+    title: 'Page introuvable',
+    home: 'Accueil',
+    faq: 'Questions',
   },
 };

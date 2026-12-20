@@ -1,5 +1,5 @@
 ---
-import Icon from '@/components/ui/Icon.astro';
+import Disclosure from '@/components/ui/Disclosure.astro';
 import Section from '@/components/ui/Section.astro';
 import { site } from '@/config/site';
 import { defaultLocale, type Locale } from '@/i18n/config';
@@ -29,15 +29,11 @@ const t = getDictionary(locale);
       <source src={site.video.source} type="video/mp4" />
       <a href={site.video.source}>{t.video.download}</a>
     </video>
-    <details class="group border-b border-border-quiet">
-      <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 font-heading font-semibold [&::-webkit-details-marker]:hidden">
-        <span class="min-w-0 [overflow-wrap:anywhere]">{t.video.transcript}</span>
-        <Icon name="chevron" class="size-[20px] group-open:rotate-180" />
-      </summary>
+    <Disclosure title={t.video.transcript}>
       <p class="pb-3 text-text-muted">{t.video.note}</p>
       <ol class="grid max-w-[60ch] gap-2 pb-4" data-transcript>
         {t.video.lines.map((line) => <li>{line}</li>)}
       </ol>
-    </details>
+    </Disclosure>
   </div>
 </Section>

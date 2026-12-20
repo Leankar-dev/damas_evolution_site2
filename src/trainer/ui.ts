@@ -1,4 +1,4 @@
-import { sceneIds, scenes, type SceneId } from '@/config/scenes';
+import { sceneIds, sceneRules, scenes, type SceneId } from '@/config/scenes';
 import type { Dictionary } from '@/i18n/pt-br';
 import { cellArt } from '@/lib/board-art';
 import { describeSquare } from '@/lib/board-text';
@@ -42,6 +42,7 @@ export function mountTrainer(root: HTMLElement): void {
   const action = (name: string) => root.querySelector<HTMLButtonElement>(`[data-action="${name}"]`)!;
   const finished = root.querySelector<HTMLElement>('[data-finished]')!;
   const title = root.querySelector<HTMLElement>('[data-scene-title]')!;
+  const rule = root.querySelector<HTMLAnchorElement>('[data-scene-rule]')!;
   let index = 0;
   let state = start(createPosition(scenes[sceneIds[index]!].setup));
 
@@ -72,6 +73,7 @@ export function mountTrainer(root: HTMLElement): void {
 
     const last = index === sceneIds.length - 1;
     title.textContent = text.scenes[scene].title;
+    rule.setAttribute('href', `${rule.pathname}#${sceneRules[scene]}`);
     steps.forEach((step, position) => {
       if (position === index) step.setAttribute('aria-current', 'step');
       else step.removeAttribute('aria-current');

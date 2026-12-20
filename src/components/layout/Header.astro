@@ -1,11 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import appSymbol from '@/assets/brand/app-symbol.svg?url';
-import leankarLogo from '@/assets/brand/leankar.webp';
+import DeveloperLogo from '@/components/ui/DeveloperLogo.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { site } from '@/config/site';
 import type { Locale } from '@/i18n/config';
-import { getDictionary, localizedPath, mainSiteUrl, type Page } from '@/i18n/utils';
+import { getDictionary, localizedPath, type Page } from '@/i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
@@ -27,21 +26,7 @@ const links = [
 
 <header class="top-0 z-20 border-b-[3px] border-double border-border bg-bg js:sticky" data-site-header>
   <div class="container-page relative flex min-h-[72px] flex-wrap items-center gap-x-[4px] min-[22.5rem]:gap-x-[8px]">
-    <a
-      href={mainSiteUrl(locale)}
-      class="block h-[50px] w-[64px] shrink-0 overflow-hidden rounded-md border border-border min-[22.5rem]:h-[56px] min-[22.5rem]:w-[72px]"
-      data-leankar-link
-    >
-      <Image
-        src={leankarLogo}
-        alt={site.developer}
-        width={192}
-        height={192}
-        format="webp"
-        loading="eager"
-        class="size-full scale-[1.17] object-cover"
-      />
-    </a>
+    <DeveloperLogo locale={locale} />
     <span class="h-[28px] w-px shrink-0 bg-border-quiet" aria-hidden="true"></span>
     <a
       href={localizedPath(locale, 'home')}

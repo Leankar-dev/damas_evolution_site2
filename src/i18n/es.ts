@@ -39,6 +39,7 @@ export const es: Dictionary = {
     screensInPortuguese: 'Las pantallas y el vídeo están en portugués.',
     ctaTitle: 'Descarga la app',
     ctaText: 'Gratis, con anuncios, para Android 7.0 o posterior.',
+    index: 'Índice',
   },
   hero: {
     title: 'Damas brasileñas en tu móvil',
@@ -107,6 +108,7 @@ export const es: Dictionary = {
     right: 'Jugada correcta',
     finishedTitle: 'Has resuelto las seis',
     finishedText: 'Ahora juega una partida en la app.',
+    seeRule: 'Ver la regla',
   },
   board: {
     squareEmpty: '{square}, vacía',
@@ -142,6 +144,89 @@ export const es: Dictionary = {
     king: 'La dama avanza y captura a distancia, en diagonal.',
     caption: 'Juegan las rojas. El camino c3, e5, c7 captura dos fichas; el otro, solo una.',
     more: 'Ver todas las reglas',
+    pageTitle: 'Reglas de las damas brasileñas',
+    intro: 'Así se juega en Damas Evolution. Los diagramas se comprueban con un motor que tiene las mismas reglas que la app.',
+    practice: 'Practicar las reglas',
+    sections: {
+      board: {
+        title: 'Tablero, fichas y quién empieza',
+        text: [
+          'El tablero tiene 8×8 casillas y solo se usan las oscuras. La casilla de la esquina inferior izquierda es oscura.',
+          'Cada bando empieza con 12 fichas. Empiezan las rojas.',
+          'En la barra de turno, la app llama a los bandos “Claras” (rojas) y “Oscuras” (azules). En el resultado, “rojas” y “azules”.',
+        ],
+        caption: 'Posición inicial.',
+      },
+      movement: {
+        title: 'Movimiento',
+        text: [
+          'La ficha avanza una casilla en diagonal, siempre hacia delante, a una casilla libre.',
+        ],
+        caption: 'La ficha de c3 puede ir a b4 o d4.',
+      },
+      capture: {
+        title: 'Captura',
+        text: [
+          'Capturar es obligatorio: si hay captura, no hay jugada simple.',
+          'La ficha salta la ficha rival vecina y cae en la casilla libre que hay justo detrás, hacia delante o hacia atrás.',
+          'Si la misma ficha puede capturar otra vez tras el salto, la jugada continúa. Las capturadas salen al final de la jugada, y ninguna se salta dos veces.',
+        ],
+        caption: 'c3 salta d4, llega a e5 y salta f4 hacia atrás, hasta g3.',
+      },
+      majority: {
+        title: 'Ley de la mayoría',
+        text: [
+          'Si hay varios caminos, vale el que captura más fichas.',
+          'Cuenta la cantidad: la dama no vale más que la ficha. Si dos caminos capturan lo mismo, tú eliges.',
+        ],
+      },
+      promotion: {
+        title: 'Coronación',
+        text: [
+          'La ficha que termina la jugada en la última fila se convierte en dama.',
+          'Si solo pasa por esa fila en mitad de una cadena, sigue siendo ficha.',
+        ],
+        caption: 'b6 salta c7, pasa por d8 y salta e7 hasta f6. No se corona.',
+      },
+      flyingKing: {
+        title: 'Dama voladora',
+        text: [
+          'La dama avanza todas las casillas libres que quiera, en las cuatro diagonales.',
+          'Captura a distancia y cae en cualquier casilla libre detrás de la ficha capturada, siempre que así capture el máximo.',
+        ],
+        caption: 'La dama de a1 captura d4 y puede caer en e5, f6, g7 o h8.',
+      },
+      win: {
+        title: 'Victoria',
+        text: [
+          'Gana quien deja al rival sin jugada: sin fichas o con todas bloqueadas.',
+        ],
+        caption: 'Juegan las azules. La ficha de h8 no tiene adónde ir: ganan las rojas.',
+      },
+      draws: {
+        title: 'Empate',
+        text: [
+          'El empate es automático; no se puede proponer. Hay tres casos.',
+        ],
+        caption: 'Dama contra dama: empate si nadie gana en 2 jugadas de cada jugador.',
+      },
+    },
+    cases: [
+      'Sin avance: 20 jugadas de cada jugador sin capturas y sin mover ninguna ficha.',
+      'Repetición: la misma posición, con el mismo jugador al turno, por tercera vez. No tiene que ser seguida.',
+      'Final corto: uno de los finales de la tabla que no se decide en el plazo.',
+    ],
+    tableEnding: 'Final',
+    tableLimit: 'Plazo, en jugadas de cada jugador',
+    endings: [
+      'Dama contra dama',
+      '2 damas contra 1 dama',
+      'Dama y ficha contra dama',
+      'Dama y ficha contra dama y ficha',
+      '2 damas contra 2 damas',
+      '3 fichas, con al menos 1 dama, contra una dama sola en la gran diagonal',
+    ],
+    endingsNote: 'La cuenta empieza cuando aparece el final y se reinicia si cambia el tipo de final, por ejemplo cuando la dama sola sale de la gran diagonal.',
   },
   privacy: {
     title: 'Privacidad en la app',
@@ -250,13 +335,169 @@ export const es: Dictionary = {
     invite: '¿Has visto un error, tienes una idea o quieres hablar de damas? Escríbeme.',
   },
   faq: {
-    title: 'Preguntas rápidas',
-    internetQuestion: '¿Necesita internet?',
-    internetAnswer: 'El juego no. La conexión la usan los anuncios.',
-    adsQuestion: '¿Tiene anuncios?',
-    adsAnswer: 'Solo si los aceptas. Puedes cambiarlo en Configuración > Anuncios.',
-    captureQuestion: '¿La captura es obligatoria?',
-    captureAnswer: 'Sí. Si hay captura, no hay jugada simple.',
+    title: 'Preguntas frecuentes',
+    quickTitle: 'Preguntas rápidas',
     more: 'Ver todas las preguntas',
+    categories: {
+      install: {
+        title: 'Instalación',
+        items: {
+          android: {
+            question: '¿Qué Android necesito?',
+            answer: 'Android 7.0 o posterior.',
+          },
+          price: {
+            question: '¿Es gratis?',
+            answer: 'Sí. Es gratis y no tiene compras en la app. Hay anuncios si los aceptas.',
+          },
+          internet: {
+            question: '¿Necesita internet?',
+            answer: 'El juego no. La conexión la usan los anuncios.',
+          },
+        },
+      },
+      gameRules: {
+        title: 'Reglas',
+        items: {
+          mandatory: {
+            question: '¿La captura es obligatoria?',
+            answer: 'Sí. Si hay captura, no hay jugada simple.',
+          },
+          paths: {
+            question: 'Con dos caminos de captura, ¿cuál elijo?',
+            answer: 'El que captura más fichas. Si capturan lo mismo, tú eliges.',
+          },
+          backward: {
+            question: '¿La ficha captura hacia atrás?',
+            answer: 'Sí. Para avanzar, solo hacia delante; para capturar, en las cuatro diagonales.',
+          },
+          king: {
+            question: '¿Cuándo se corona la ficha?',
+            answer: 'Cuando la jugada termina en la última fila.',
+          },
+          draw: {
+            question: '¿Cuándo hay empate?',
+            answer: 'Tras 20 jugadas de cada jugador sin capturas ni mover fichas, a la tercera repetición de la posición o en un final corto que supera el plazo.',
+          },
+        },
+      },
+      modes: {
+        title: 'Modos e IA',
+        items: {
+          two: {
+            question: '¿Pueden jugar dos personas?',
+            answer: 'Sí, dos personas en el mismo dispositivo.',
+          },
+          levels: {
+            question: '¿Qué niveles hay?',
+            answer: 'Fácil, Medio y Difícil, que se eligen antes de la partida.',
+          },
+          first: {
+            question: '¿Quién empieza?',
+            answer: 'Las rojas. Contra la IA, juegas con las rojas.',
+          },
+          abandoned: {
+            question: '¿Se guarda una partida abandonada?',
+            answer: 'No. Se descarta.',
+          },
+        },
+      },
+      views: {
+        title: 'Tablero',
+        items: {
+          switch: {
+            question: '¿Cómo cambio entre 2D y 3D?',
+            answer: 'En Configuración, activa o desactiva “Tablero 3D”.',
+          },
+        },
+      },
+      stats: {
+        title: 'Estadísticas',
+        items: {
+          recorded: {
+            question: '¿Qué se registra?',
+            answer: 'Partidas, victorias, tasa de victorias, promedio de jugadas, racha actual y mejor, cifras por modo y dificultad y las 10 partidas recientes.',
+          },
+          twoPlayers: {
+            question: '¿Las partidas entre dos cuentan en la tasa de victorias?',
+            answer: 'No. Las victorias, la tasa y las rachas cuentan solo las partidas contra la IA.',
+          },
+          clear: {
+            question: '¿Cómo borro el historial?',
+            answer: 'En Estadísticas, toca “Borrar historial”. No se puede deshacer.',
+          },
+        },
+      },
+      languages: {
+        title: 'Idiomas',
+        items: {
+          available: {
+            question: '¿En qué idiomas está la app?',
+            answer: 'Portugués, inglés, español, francés e italiano.',
+          },
+          change: {
+            question: '¿Cómo cambio el idioma?',
+            answer: 'En Configuración > Idioma. Por defecto, la app sigue el idioma del dispositivo.',
+          },
+        },
+      },
+      ads: {
+        title: 'Anuncios y privacidad',
+        items: {
+          has: {
+            question: '¿Tiene anuncios?',
+            answer: 'Solo si los aceptas. Puedes cambiarlo en Configuración > Anuncios.',
+          },
+          where: {
+            question: '¿Dónde aparecen los anuncios?',
+            answer: 'En el menú inicial, en las estadísticas y al salir de la pantalla de resultado. Ninguno aparece durante la partida.',
+          },
+          refuse: {
+            question: '¿Puedo rechazar los anuncios?',
+            answer: 'Sí. Si los rechazas, la app no inicia el servicio de anuncios y el juego funciona con normalidad.',
+          },
+          change: {
+            question: '¿Cómo cambio mi elección sobre los anuncios?',
+            answer: 'En Configuración, en la opción Anuncios.',
+          },
+          account: {
+            question: '¿Necesito una cuenta?',
+            answer: 'No. La app no tiene registro ni inicio de sesión.',
+          },
+        },
+      },
+      help: {
+        title: 'Soporte',
+        items: {
+          report: {
+            question: '¿Cómo informo de un problema?',
+            answer: 'Escribe a soporte con el modelo del dispositivo, la versión de Android, la versión de la app y lo que pasó.',
+          },
+          version: {
+            question: '¿Dónde veo la versión de la app?',
+            answer: 'En Configuración, en la sección Acerca de.',
+          },
+        },
+      },
+    },
+  },
+  support: {
+    title: 'Soporte',
+    intro: 'Antes de escribir, mira si la respuesta ya está en las preguntas frecuentes.',
+    faqLink: 'Ver las preguntas frecuentes',
+    includeTitle: 'Incluye en el mensaje',
+    include: [
+      'El modelo del dispositivo.',
+      'La versión de Android.',
+      'La versión de la app (Configuración > Acerca de).',
+      'Qué hiciste y qué pasó.',
+    ],
+    button: 'Escribir a soporte',
+    subject: 'Soporte de Damas Evolution',
+  },
+  notFound: {
+    title: 'Página no encontrada',
+    home: 'Inicio',
+    faq: 'Preguntas',
   },
 };

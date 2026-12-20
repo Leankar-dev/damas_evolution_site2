@@ -1,0 +1,107 @@
+---
+import Board from '@/components/ui/Board.astro';
+import Disclosure from '@/components/ui/Disclosure.astro';
+import { ruleDiagrams } from '@/config/scenes';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, getLocalePaths, localizedPath } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { describePosition } from '@/lib/board-text';
+import { createPosition, initialPosition } from '@/rules/board';
+
+export const getStaticPaths = getLocalePaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = getDictionary(locale);
+const { sections, endings } = t.rules;
+
+const chapters = [
+  { id: 'board', ...sections.board, position: initialPosition() },
+  { id: 'movement', ...sections.movement, position: createPosition(ruleDiagrams.movement.setup) },
+  { id: 'capture', ...sections.capture, position: createPosition(ruleDiagrams.capture.setup) },
+  { id: 'majority', ...sections.majority, caption: t.rules.caption, position: createPosition(ruleDiagrams.majority.setup) },
+  { id: 'promotion', ...sections.promotion, position: createPosition(ruleDiagrams.promotion.setup) },
+  { id: 'flying-king', ...sections.flyingKing, position: createPosition(ruleDiagrams.flyingKing.setup) },
+  { id: 'win', ...sections.win, position: createPosition(ruleDiagrams.win.setup) },
+  { id: 'draws', ...sections.draws, position: createPosition(ruleDiagrams.draws.setup) },
+];
+const endingLimits = [2, 5, 5, 5, 5, 5];
+const linkClass = 'inline-flex min-h-[44px] items-center underline-offset-4 hover:underline';
+---
+
+<BaseLayout locale={locale} page="rules" title={`${t.rules.pageTitle} | ${site.name}`}>
+  <div class="container-page grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-6 py-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:py-16">
+    <div class="grid gap-3 lg:col-span-2">
+      <h1>{t.rules.pageTitle}</h1>
+      <p class="max-w-[60ch] text-lg text-text-muted">{t.rules.intro}</p>
+    </div>
+
+    <div>
+      <nav aria-label={t.common.index} class="lg:hidden">
+        <Disclosure title={t.common.index}>
+          <ul class="pb-3">
+            {chapters.map(({ id, title }) => <li><a href={`#${id}`} class={linkClass}>{title}</a></li>)}
+          </ul>
+        </Disclosure>
+      </nav>
+      <nav aria-label={t.common.index} class="sticky top-24 hidden lg:block">
+        <ul class="border-t border-border-quiet">
+          {chapters.map(({ id, title }) => <li class="border-b border-border-quiet"><a href={`#${id}`} class={linkClass}>{title}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <div>
+      {
+        chapters.map(({ id, title, text, caption, position }) => (
+          <section id={id} aria-labelledby={`${id}-title`} class="grid grid-cols-[minmax(0,1fr)] gap-4 border-t border-border py-8">
+            <h2 id={`${id}-title`} class="section-title">{title}</h2>
+            <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-6 md:grid-cols-2 md:gap-10">
+              <div class="grid gap-3">
+                {text.map((paragraph) => <p>{paragraph}</p>)}
+                {id === 'draws' && (
+                  <ol class="border-t border-border-quiet">
+                    {t.rules.cases.map((item) => <li class="border-b border-border-quiet py-3">{item}</li>)}
+                  </ol>
+                )}
+              </div>
+              <figure class="w-full max-w-[28rem] justify-self-center">
+                <Board position={position} label={describePosition(position, t.board)} />
+                <figcaption class="numbered mt-3 text-sm text-text-muted" data-label={t.common.diagram} data-count="diagram">
+                  {caption}
+                </figcaption>
+              </figure>
+            </div>
+            {id === 'draws' && (
+              <Fragment>
+                <table class="w-full table-fixed border-t border-border text-left [overflow-wrap:anywhere]">
+                  <thead>
+                    <tr class="border-b border-border">
+                      <th scope="col" class="py-3 pr-3 align-bottom font-heading">{t.rules.tableEnding}</th>
+                      <th scope="col" class="w-[38%] py-3 align-bottom font-heading">{t.rules.tableLimit}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {endings.map((ending, index) => (
+                      <tr class="border-b border-border-quiet">
+                        <td class="py-3 pr-3 align-top">{ending}</td>
+                        <td class="py-3 align-top">{endingLimits[index]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p class="max-w-[60ch] text-text-muted">{t.rules.endingsNote}</p>
+              </Fragment>
+            )}
+          </section>
+        ))
+      }
+      <a
+        href={localizedPath(locale, 'home', 'trainer')}
+        class="inline-flex min-h-[44px] items-center font-semibold text-accent underline underline-offset-4"
+      >
+        {t.rules.practice}
+      </a>
+    </div>
+  </div>
+</BaseLayout>

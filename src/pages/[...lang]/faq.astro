@@ -1,0 +1,50 @@
+---
+import Disclosure from '@/components/ui/Disclosure.astro';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, getLocalePaths } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = getDictionary(locale);
+const categories = Object.entries(t.faq.categories).map(([key, category]) => ({
+  id: key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`),
+  title: category.title,
+  questions: Object.values(category.items),
+}));
+---
+
+<BaseLayout locale={locale} page="faq" title={`${t.faq.title} | ${site.name}`}>
+  <div class="container-page grid grid-cols-[minmax(0,1fr)] gap-6 py-8 lg:py-16">
+    <h1>{t.faq.title}</h1>
+    <nav aria-label={t.common.index}>
+      <ul class="flex flex-wrap gap-x-6 border-y border-border-quiet py-1">
+        {
+          categories.map(({ id, title }) => (
+            <li>
+              <a href={`#${id}`} class="inline-flex min-h-[44px] items-center text-accent underline underline-offset-4">
+                {title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    {
+      categories.map(({ id, title, questions }) => (
+        <section id={id} aria-labelledby={`${id}-title`} class="grid max-w-[52rem] gap-3 pt-4">
+          <h2 id={`${id}-title`} class="section-title">{title}</h2>
+          <div class="border-t border-border">
+            {questions.map(({ question, answer }) => (
+              <Disclosure title={question}>
+                <p class="max-w-[60ch] pb-4">{answer}</p>
+              </Disclosure>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

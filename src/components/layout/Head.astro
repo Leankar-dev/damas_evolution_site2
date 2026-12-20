@@ -1,0 +1,26 @@
+---
+import '@fontsource/literata/latin-600.css';
+import '@fontsource/literata/latin-700.css';
+import literataBold from '@fontsource/literata/files/literata-latin-700-normal.woff2?url';
+import '@/styles/global.css';
+import { themeInitScript } from '@/lib/theme';
+import { themeCss, themes } from '@/styles/tokens';
+
+interface Props {
+  title: string;
+  noindex?: boolean;
+}
+
+const { title, noindex = false } = Astro.props;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+{noindex && <meta name="robots" content="noindex" />}
+<meta name="theme-color" content={themes.light.bg} media="(prefers-color-scheme: light)" data-scheme="light" />
+<meta name="theme-color" content={themes.dark.bg} media="(prefers-color-scheme: dark)" data-scheme="dark" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style is:inline set:html={themeCss()}></style>
+<script is:inline set:html={themeInitScript}></script>
+<link rel="preload" as="font" type="font/woff2" href={literataBold} crossorigin />

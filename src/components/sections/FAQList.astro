@@ -1,5 +1,5 @@
 ---
-import Icon from '@/components/ui/Icon.astro';
+import Disclosure from '@/components/ui/Disclosure.astro';
 import Section from '@/components/ui/Section.astro';
 import type { Locale } from '@/i18n/config';
 import { getDictionary, localizedPath } from '@/i18n/utils';
@@ -10,24 +10,17 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
-const questions = [
-  { question: t.faq.internetQuestion, answer: t.faq.internetAnswer },
-  { question: t.faq.adsQuestion, answer: t.faq.adsAnswer },
-  { question: t.faq.captureQuestion, answer: t.faq.captureAnswer },
-];
+const { install, ads, gameRules } = t.faq.categories;
+const questions = [install.items.internet, ads.items.has, gameRules.items.mandatory];
 ---
 
-<Section id="faq" title={t.faq.title}>
+<Section id="faq" title={t.faq.quickTitle}>
   <div class="max-w-[52rem] border-t border-border">
     {
       questions.map(({ question, answer }) => (
-        <details class="group border-b border-border-quiet">
-          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 font-heading font-semibold [&::-webkit-details-marker]:hidden">
-            <span class="min-w-0 [overflow-wrap:anywhere]">{question}</span>
-            <Icon name="chevron" class="size-[20px] group-open:rotate-180" />
-          </summary>
+        <Disclosure title={question}>
           <p class="max-w-[60ch] pb-4">{answer}</p>
-        </details>
+        </Disclosure>
       ))
     }
   </div>

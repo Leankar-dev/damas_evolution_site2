@@ -37,6 +37,7 @@ export const ptBr = {
     screensInPortuguese: 'As telas e o vídeo estão em português.',
     ctaTitle: 'Baixe o app',
     ctaText: 'Gratuito, com anúncios, para Android 7.0 ou superior.',
+    index: 'Índice',
   },
   hero: {
     title: 'Damas brasileiras no seu celular',
@@ -105,6 +106,7 @@ export const ptBr = {
     right: 'Lance certo',
     finishedTitle: 'Você fez as seis',
     finishedText: 'Agora jogue uma partida no app.',
+    seeRule: 'Ver a regra',
   },
   board: {
     squareEmpty: '{square}, vazia',
@@ -140,6 +142,89 @@ export const ptBr = {
     king: 'A dama anda e captura de longe, na diagonal.',
     caption: 'Vermelhas jogam. O caminho c3, e5, c7 captura duas peças; o outro, só uma.',
     more: 'Ver todas as regras',
+    pageTitle: 'Regras das damas brasileiras',
+    intro: 'É assim que o Damas Evolution joga. Os diagramas são conferidos por um motor com as mesmas regras do app.',
+    practice: 'Treinar as regras',
+    sections: {
+      board: {
+        title: 'Tabuleiro, peças e quem começa',
+        text: [
+          'O tabuleiro tem 8×8 casas e o jogo usa só as escuras. A casa do canto inferior esquerdo é escura.',
+          'Cada lado começa com 12 peças. As vermelhas começam.',
+          'Na barra de turno, o app chama os lados de “Claras” (vermelhas) e “Escuras” (azuis). No resultado, de “Vermelhas” e “Azuis”.',
+        ],
+        caption: 'Posição inicial.',
+      },
+      movement: {
+        title: 'Movimento',
+        text: [
+          'A peça comum anda uma casa na diagonal, sempre para a frente, para uma casa livre.',
+        ],
+        caption: 'A peça em c3 pode ir a b4 ou d4.',
+      },
+      capture: {
+        title: 'Captura',
+        text: [
+          'Capturar é obrigatório: havendo captura, não há lance simples.',
+          'A peça comum salta a peça adversária vizinha e pousa na casa livre logo depois, para a frente ou para trás.',
+          'Se, depois do salto, a mesma peça puder capturar de novo, o lance continua. As capturadas saem só no fim do lance, e a mesma peça não é saltada duas vezes.',
+        ],
+        caption: 'c3 salta d4, chega a e5 e salta f4 para trás, até g3.',
+      },
+      majority: {
+        title: 'Lei da maioria',
+        text: [
+          'Havendo mais de um caminho, vale o que captura mais peças.',
+          'Conta a quantidade: a dama não vale mais que a peça. Se dois caminhos capturam o mesmo número, você escolhe.',
+        ],
+      },
+      promotion: {
+        title: 'Promoção',
+        text: [
+          'A peça que termina o lance na última linha vira dama.',
+          'Se ela só passa por essa linha no meio de uma sequência, continua peça comum.',
+        ],
+        caption: 'b6 salta c7, passa por d8 e salta e7 até f6. Não vira dama.',
+      },
+      flyingKing: {
+        title: 'Dama voadora',
+        text: [
+          'A dama anda quantas casas livres quiser, nas quatro diagonais.',
+          'Ela captura de longe e pousa em qualquer casa livre depois da peça capturada, desde que assim capture o máximo.',
+        ],
+        caption: 'A dama em a1 captura d4 e pode pousar em e5, f6, g7 ou h8.',
+      },
+      win: {
+        title: 'Vitória',
+        text: [
+          'Vence quem deixa o adversário sem lance: sem peças ou com todas bloqueadas.',
+        ],
+        caption: 'Vez das azuis. A peça em h8 não tem para onde ir: as vermelhas vencem.',
+      },
+      draws: {
+        title: 'Empate',
+        text: [
+          'O empate é automático; não existe proposta de empate. Há três casos.',
+        ],
+        caption: 'Dama contra dama: empate se ninguém vencer em 2 lances de cada jogador.',
+      },
+    },
+    cases: [
+      'Sem progresso: 20 lances de cada jogador sem captura e sem mover peça comum.',
+      'Repetição: a mesma posição, com o mesmo jogador a jogar, pela terceira vez. Não precisa ser em sequência.',
+      'Final curto: um dos finais da tabela que não se decide no prazo.',
+    ],
+    tableEnding: 'Final',
+    tableLimit: 'Prazo, em lances de cada jogador',
+    endings: [
+      'Dama contra dama',
+      '2 damas contra 1 dama',
+      'Dama e peça contra dama',
+      'Dama e peça contra dama e peça',
+      '2 damas contra 2 damas',
+      '3 peças, com pelo menos 1 dama, contra uma dama sozinha na grande diagonal',
+    ],
+    endingsNote: 'A contagem começa quando o final aparece e recomeça se o tipo de final mudar, por exemplo quando a dama sozinha sai da grande diagonal.',
   },
   privacy: {
     title: 'Privacidade no app',
@@ -248,14 +333,170 @@ export const ptBr = {
     invite: 'Achou um erro, tem uma ideia ou quer falar de damas? Escreva para mim.',
   },
   faq: {
-    title: 'Perguntas rápidas',
-    internetQuestion: 'Precisa de internet?',
-    internetAnswer: 'O jogo não precisa. A internet é usada pelos anúncios.',
-    adsQuestion: 'Tem anúncios?',
-    adsAnswer: 'Só se você aceitar. Dá para mudar em Configurações > Anúncios.',
-    captureQuestion: 'A captura é obrigatória?',
-    captureAnswer: 'Sim. Havendo captura, não há lance simples.',
+    title: 'Perguntas frequentes',
+    quickTitle: 'Perguntas rápidas',
     more: 'Ver todas as perguntas',
+    categories: {
+      install: {
+        title: 'Instalação',
+        items: {
+          android: {
+            question: 'Qual Android preciso ter?',
+            answer: 'Android 7.0 ou superior.',
+          },
+          price: {
+            question: 'É de graça?',
+            answer: 'Sim. É gratuito e não tem compras no app. Há anúncios se você aceitar.',
+          },
+          internet: {
+            question: 'Precisa de internet?',
+            answer: 'O jogo não precisa. A internet é usada pelos anúncios.',
+          },
+        },
+      },
+      gameRules: {
+        title: 'Regras',
+        items: {
+          mandatory: {
+            question: 'A captura é obrigatória?',
+            answer: 'Sim. Havendo captura, não há lance simples.',
+          },
+          paths: {
+            question: 'Com dois caminhos de captura, qual escolho?',
+            answer: 'O que captura mais peças. Se capturarem o mesmo número, você escolhe.',
+          },
+          backward: {
+            question: 'A peça comum captura para trás?',
+            answer: 'Sim. Para andar, só para a frente; para capturar, nas quatro diagonais.',
+          },
+          king: {
+            question: 'Quando a peça vira dama?',
+            answer: 'Quando o lance termina na última linha.',
+          },
+          draw: {
+            question: 'Quando a partida empata?',
+            answer: 'Após 20 lances de cada jogador sem captura nem movimento de peça comum, na terceira repetição da posição ou num final curto que passa do prazo.',
+          },
+        },
+      },
+      modes: {
+        title: 'Modos e IA',
+        items: {
+          two: {
+            question: 'Dá para jogar a dois?',
+            answer: 'Sim, duas pessoas no mesmo aparelho.',
+          },
+          levels: {
+            question: 'Quais são os níveis?',
+            answer: 'Fácil, Médio e Difícil, escolhidos antes da partida.',
+          },
+          first: {
+            question: 'Quem começa?',
+            answer: 'As vermelhas. Contra a IA, você joga com as vermelhas.',
+          },
+          abandoned: {
+            question: 'Partida abandonada entra no histórico?',
+            answer: 'Não. Ela é descartada.',
+          },
+        },
+      },
+      views: {
+        title: 'Tabuleiro',
+        items: {
+          switch: {
+            question: 'Como troco entre 2D e 3D?',
+            answer: 'Em Configurações, ligue ou desligue “Tabuleiro 3D”.',
+          },
+        },
+      },
+      stats: {
+        title: 'Estatísticas',
+        items: {
+          recorded: {
+            question: 'O que é registrado?',
+            answer: 'Partidas, vitórias, taxa de vitória, média de jogadas, sequência atual e melhor, números por modo e por dificuldade e as 10 partidas recentes.',
+          },
+          twoPlayers: {
+            question: 'Partidas a dois contam na taxa de vitória?',
+            answer: 'Não. Vitórias, taxa e sequências contam só as partidas contra a IA.',
+          },
+          clear: {
+            question: 'Como apago o histórico?',
+            answer: 'Em Estatísticas, toque em “Limpar histórico”. Não dá para desfazer.',
+          },
+        },
+      },
+      languages: {
+        title: 'Idiomas',
+        items: {
+          available: {
+            question: 'Em quais idiomas está o app?',
+            answer: 'Português, inglês, espanhol, francês e italiano.',
+          },
+          change: {
+            question: 'Como troco o idioma?',
+            answer: 'Em Configurações > Idioma. Por padrão, o app segue o idioma do aparelho.',
+          },
+        },
+      },
+      ads: {
+        title: 'Anúncios e privacidade',
+        items: {
+          has: {
+            question: 'Tem anúncios?',
+            answer: 'Só se você aceitar. Dá para mudar em Configurações > Anúncios.',
+          },
+          where: {
+            question: 'Onde aparecem os anúncios?',
+            answer: 'No menu inicial, nas estatísticas e ao sair da tela de resultado. Nenhum aparece durante a partida.',
+          },
+          refuse: {
+            question: 'Posso recusar os anúncios?',
+            answer: 'Sim. Recusando, o app não inicia o serviço de anúncios, e o jogo funciona normalmente.',
+          },
+          change: {
+            question: 'Como mudo a escolha sobre anúncios?',
+            answer: 'Em Configurações, na opção Anúncios.',
+          },
+          account: {
+            question: 'Preciso criar uma conta?',
+            answer: 'Não. O app não tem cadastro nem login.',
+          },
+        },
+      },
+      help: {
+        title: 'Suporte',
+        items: {
+          report: {
+            question: 'Como relato um problema?',
+            answer: 'Escreva para o suporte com o modelo do aparelho, a versão do Android, a versão do app e o que aconteceu.',
+          },
+          version: {
+            question: 'Onde vejo a versão do app?',
+            answer: 'Em Configurações, na seção Sobre.',
+          },
+        },
+      },
+    },
+  },
+  support: {
+    title: 'Suporte',
+    intro: 'Antes de escrever, veja se a resposta já está nas perguntas frequentes.',
+    faqLink: 'Ver as perguntas frequentes',
+    includeTitle: 'Inclua na mensagem',
+    include: [
+      'O modelo do aparelho.',
+      'A versão do Android.',
+      'A versão do app (Configurações > Sobre).',
+      'O que você fez e o que aconteceu.',
+    ],
+    button: 'Escrever para o suporte',
+    subject: 'Suporte do Damas Evolution',
+  },
+  notFound: {
+    title: 'Página não encontrada',
+    home: 'Início',
+    faq: 'Perguntas',
   },
 };
 

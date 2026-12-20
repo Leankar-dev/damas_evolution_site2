@@ -1,0 +1,30 @@
+---
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, getLocalePaths, localizedPath } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = getDictionary(locale);
+const mailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent(t.support.subject)}`;
+---
+
+<BaseLayout locale={locale} page="support" title={`${t.support.title} | ${site.name}`}>
+  <div class="container-page grid grid-cols-[minmax(0,1fr)] justify-items-start gap-5 py-8 lg:py-16">
+    <h1>{t.support.title}</h1>
+    <p class="max-w-[60ch]">{t.support.intro}</p>
+    <a href={localizedPath(locale, 'faq')} class="inline-flex min-h-[44px] items-center font-semibold text-accent underline underline-offset-4">
+      {t.support.faqLink}
+    </a>
+    <h2 class="section-title">{t.support.includeTitle}</h2>
+    <ol class="w-full max-w-[52rem] list-inside list-decimal border-t border-border-quiet">
+      {t.support.include.map((item) => <li class="border-b border-border-quiet py-3">{item}</li>)}
+    </ol>
+    <a href={mailto} class="inline-flex min-h-[44px] items-center rounded-md bg-button px-4 font-semibold text-on-button hover:bg-button-hover" data-support-button>
+      {t.support.button}
+    </a>
+    <p class="text-text-muted [overflow-wrap:anywhere]">{site.supportEmail}</p>
+  </div>
+</BaseLayout>

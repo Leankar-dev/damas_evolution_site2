@@ -3,10 +3,10 @@ import Board from '@/components/ui/Board.astro';
 import BoardFrame from '@/components/ui/BoardFrame.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Section from '@/components/ui/Section.astro';
-import { sceneIds, scenes } from '@/config/scenes';
+import { sceneIds, sceneRules, scenes } from '@/config/scenes';
 import { site } from '@/config/site';
 import type { Locale } from '@/i18n/config';
-import { getDictionary } from '@/i18n/utils';
+import { getDictionary, localizedPath } from '@/i18n/utils';
 import { cellArt, cellSize, squareFill } from '@/lib/board-art';
 import { boardRows, describePosition, describeSquare } from '@/lib/board-text';
 import { createPosition } from '@/rules/board';
@@ -20,6 +20,7 @@ const t = getDictionary(locale);
 const first = createPosition(scenes[sceneIds[0]].setup);
 const quietButton =
   'inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-border px-4 font-semibold hover:bg-surface disabled:cursor-default disabled:opacity-50';
+const ruleLink = 'inline-flex min-h-[44px] items-center justify-self-start text-accent underline underline-offset-4';
 const tones = [
   { tone: 'right', icon: 'check' },
   { tone: 'wrong', icon: 'close' },
@@ -55,6 +56,9 @@ const tones = [
       </ol>
       <h3 data-scene-title>{t.trainer.scenes[sceneIds[0]].title}</h3>
       <p>{t.trainer.turn}</p>
+      <a href={localizedPath(locale, 'rules', sceneRules[sceneIds[0]])} class={ruleLink} data-scene-rule>
+        {t.trainer.seeRule}
+      </a>
     </div>
 
     <div class="md:col-start-1 md:row-span-2 md:row-start-1">
@@ -135,6 +139,9 @@ const tones = [
             <h3>{t.trainer.scenes[id].title}</h3>
             <Board position={position} label={describePosition(position, t.board)} />
             <p>{t.trainer.scenes[id].answer}</p>
+            <a href={localizedPath(locale, 'rules', sceneRules[id])} class={ruleLink}>
+              {t.trainer.seeRule}
+            </a>
           </li>
         );
       })

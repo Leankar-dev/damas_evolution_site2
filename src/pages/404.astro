@@ -1,0 +1,86 @@
+---
+import appSymbol from '@/assets/brand/app-symbol.svg?url';
+import Head from '@/components/layout/Head.astro';
+import DeveloperLogo from '@/components/ui/DeveloperLogo.astro';
+import { site } from '@/config/site';
+import { defaultLocale, localeMeta, locales } from '@/i18n/config';
+import { getDictionary, localizedPath, mainSiteUrl } from '@/i18n/utils';
+
+const blocks = locales.map((locale) => {
+  const t = getDictionary(locale);
+  return { locale, t, lang: localeMeta[locale].lang, title: `${t.notFound.title} | ${site.name}` };
+});
+---
+
+<!doctype html>
+<html lang={localeMeta[defaultLocale].lang}>
+  <head>
+    <Head title={blocks[0]!.title} noindex />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <header class="border-b-[3px] border-double border-border">
+      <div class="container-page flex min-h-[72px] items-center">
+        <DeveloperLogo locale={defaultLocale} />
+      </div>
+    </header>
+    <main class="container-page flex flex-1 flex-col justify-center gap-10 py-12 text-center">
+      {
+        blocks.map(({ locale, lang, t, title }) => (
+          <section
+            lang={lang}
+            data-not-found={locale}
+            data-title={title}
+            data-developer-url={mainSiteUrl(locale)}
+            aria-labelledby={`not-found-${locale}`}
+            class:list={['grid justify-items-center gap-4', locale !== defaultLocale && 'js:hidden']}
+          >
+            <img src={appSymbol} alt="" width="96" height="66" />
+            <h1 id={`not-found-${locale}`}>{t.notFound.title}</h1>
+            <div class="flex flex-wrap justify-center gap-3">
+              <a href={localizedPath(locale, 'home')} class="inline-flex min-h-[44px] items-center rounded-md bg-button px-4 font-semibold text-on-button hover:bg-button-hover">
+                {t.notFound.home}
+              </a>
+              <a href={localizedPath(locale, 'faq')} class="inline-flex min-h-[44px] items-center rounded-md border border-border px-4 font-semibold hover:bg-surface">
+                {t.notFound.faq}
+              </a>
+            </div>
+          </section>
+        ))
+      }
+      <nav aria-label="Idiomas · Languages">
+        <ul class="flex flex-wrap justify-center gap-x-4">
+          {
+            locales.map((locale) => (
+              <li>
+                <a
+                  href={localizedPath(locale, 'home')}
+                  lang={localeMeta[locale].lang}
+                  hreflang={localeMeta[locale].lang}
+                  class="inline-flex min-h-[44px] items-center text-accent underline underline-offset-4"
+                >
+                  {localeMeta[locale].label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>
+
+<script>
+  import { defaultLocale, locales } from '@/i18n/config';
+
+  const prefix = location.pathname.split('/')[1]?.toLowerCase() ?? '';
+  const match = locales.find((locale) => locale === prefix) ?? defaultLocale;
+
+  document.querySelectorAll<HTMLElement>('[data-not-found]').forEach((block) => {
+    const active = block.dataset.notFound === match;
+    block.classList.toggle('js:hidden', !active);
+    if (!active) return;
+    document.documentElement.lang = block.lang;
+    document.title = block.dataset.title!;
+    document.querySelector<HTMLAnchorElement>('[data-leankar-link]')!.href = block.dataset.developerUrl!;
+  });
+</script>
