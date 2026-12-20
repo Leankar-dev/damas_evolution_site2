@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="92 154 328 224">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0a8"/>
+      <stop offset="0.35" stop-color="#ffd700"/>
+      <stop offset="0.7" stop-color="#d4a56a"/>
+      <stop offset="1" stop-color="#a87a3a"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f120a"/>
+      <stop offset="0.3" stop-color="#5a3823"/>
+      <stop offset="0.6" stop-color="#3a2416"/>
+      <stop offset="1" stop-color="#170c06"/>
+    </linearGradient>
+    <radialGradient id="face" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#6a4429"/>
+      <stop offset="0.7" stop-color="#3a2416"/>
+      <stop offset="1" stop-color="#241409"/>
+    </radialGradient>
+  </defs>
+  <path d="M96 232V300A160 74 0 0 0 416 300V232Z" fill="url(#side)"/>
+  <path d="M96 268A160 74 0 0 0 416 268" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <path d="M96 292A160 74 0 0 0 416 292" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <ellipse cx="256" cy="232" rx="160" ry="74" fill="url(#side)" stroke="url(#gold)" stroke-width="8"/>
+  <ellipse cx="256" cy="230" rx="146" ry="65" fill="url(#face)" stroke="url(#gold)" stroke-width="5"/>
+  <ellipse cx="256" cy="230" rx="124" ry="53" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.9"/>
+  <g transform="translate(256 226) scale(1.4 1.15)" fill="url(#gold)">
+    <path d="M-52 16L-58-26L-30-6L0-42L30-6L58-26L52 16Z" stroke="#a87a3a" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="-58" cy="-30" r="5"/>
+    <circle cx="58" cy="-30" r="5"/>
+    <path d="M0-58L6-48L0-38L-6-48Z"/>
+    <path d="M-50 24H50" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-46 32H46" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

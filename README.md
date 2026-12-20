@@ -7,7 +7,7 @@ Website do **Damas Evolution**, jogo de damas brasileiras para Android, desenvol
 
 ## Estado
 
-Em desenvolvimento. A base do projeto está pronta, com uma página provisória em cada um dos cinco idiomas. O conteúdo e o visual ainda não foram implementados.
+Em desenvolvimento. Estão prontos o cabeçalho, o rodapé, os temas claro e escuro e os cinco idiomas. O conteúdo das páginas ainda não foi implementado.
 
 Endereço previsto: `damasevolution.leankar.dev`.
 

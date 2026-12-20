@@ -1,1 +1,88 @@
 @import 'tailwindcss';
+
+@custom-variant js (&:where(.js, .js *));
+
+@theme inline {
+  --color-bg: var(--tok-bg);
+  --color-surface: var(--tok-surface);
+  --color-text: var(--tok-text);
+  --color-text-muted: var(--tok-text-muted);
+  --color-accent: var(--tok-accent);
+  --color-button: var(--tok-button);
+  --color-button-hover: var(--tok-button-hover);
+  --color-on-button: var(--tok-on-button);
+  --color-border: var(--tok-border);
+  --color-border-quiet: var(--tok-border-quiet);
+  --color-board-frame: var(--tok-board-frame);
+  --color-success: var(--tok-success);
+  --color-error: var(--tok-error);
+  --font-heading: 'Literata', Georgia, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-md: 4px;
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 70rem;
+  padding-inline: 16px;
+
+  @media (min-width: 48rem) {
+    padding-inline: 24px;
+  }
+
+  @media (min-width: 64rem) {
+    padding-inline: 32px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.12;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.625rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    h1 {
+      font-size: 3.75rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}

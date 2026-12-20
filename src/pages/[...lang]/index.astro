@@ -9,6 +9,8 @@ export const getStaticPaths = getLocalePaths;
 const { locale } = Astro.props as { locale: Locale };
 ---
 
-<BaseLayout locale={locale} title={site.name}>
-  <h1>{site.name}</h1>
+<BaseLayout locale={locale} page="home" title={site.name}>
+  <div class="container-page py-8">
+    <h1>{site.name}</h1>
+  </div>
 </BaseLayout>

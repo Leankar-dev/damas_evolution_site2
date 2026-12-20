@@ -1,7 +1,18 @@
 import { mainSitePaths, privacyAnchors, site } from '@/config/site';
 import { defaultLocale, locales, type Locale } from './config';
+import { en } from './en';
+import { es } from './es';
+import { fr } from './fr';
+import { it } from './it';
+import { ptBr, type Dictionary } from './pt-br';
 
 export type Page = 'home' | 'rules' | 'faq' | 'support';
+
+const dictionaries: Record<Locale, Dictionary> = { 'pt-br': ptBr, en, es, fr, it };
+
+export function getDictionary(locale: Locale): Dictionary {
+  return dictionaries[locale];
+}
 
 export function localizedPath(locale: Locale, page: Page, hash = ''): string {
   const prefix = locale === defaultLocale ? '' : `/${locale}`;

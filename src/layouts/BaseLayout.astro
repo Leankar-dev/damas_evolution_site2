@@ -1,13 +1,23 @@
 ---
+import '@fontsource/literata/latin-600.css';
+import '@fontsource/literata/latin-700.css';
+import literataBold from '@fontsource/literata/files/literata-latin-700-normal.woff2?url';
 import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
 import { localeMeta, type Locale } from '@/i18n/config';
+import { getDictionary, type Page } from '@/i18n/utils';
+import { themeInitScript } from '@/lib/theme';
+import { themeCss, themes } from '@/styles/tokens';
 
 interface Props {
   locale: Locale;
+  page: Page;
   title: string;
 }
 
-const { locale, title } = Astro.props;
+const { locale, page, title } = Astro.props;
+const t = getDictionary(locale);
 ---
 
 <!doctype html>
@@ -16,10 +26,24 @@ const { locale, title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="theme-color" content={themes.light.bg} media="(prefers-color-scheme: light)" data-scheme="light" />
+    <meta name="theme-color" content={themes.dark.bg} media="(prefers-color-scheme: dark)" data-scheme="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={themeCss()}></style>
+    <script is:inline set:html={themeInitScript}></script>
+    <link rel="preload" as="font" type="font/woff2" href={literataBold} crossorigin />
   </head>
-  <body>
-    <main>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#content"
+      class="sr-only z-30 rounded-md bg-button px-4 py-3 font-semibold text-on-button focus:not-sr-only focus:fixed focus:left-2 focus:top-2"
+    >
+      {t.a11y.skipToContent}
+    </a>
+    <Header locale={locale} page={page} />
+    <main id="content" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>
+    <Footer locale={locale} page={page} />
   </body>
 </html>
