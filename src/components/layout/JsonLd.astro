@@ -1,28 +1,28 @@
 ---
-import { site } from '@/config/site';
+import { getImage } from 'astro:assets';
+import { screens, type ScreenId } from '@/config/screens';
 import type { Locale } from '@/i18n/config';
-import { getDictionary } from '@/i18n/utils';
+import { getDictionary, type Page } from '@/i18n/utils';
+import { serializeJsonLd, structuredData } from '@/lib/seo';
 
 interface Props {
   locale: Locale;
+  page: Page;
 }
 
-const { locale } = Astro.props;
-const t = getDictionary(locale);
-const absolute = (path: string) => new URL(path, Astro.site).href;
+const { locale, page } = Astro.props;
+const captions = getDictionary(locale).gallery.screens;
 
-const video = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  name: t.video.name,
-  description: t.video.description,
-  thumbnailUrl: absolute(site.video.poster),
-  contentUrl: absolute(site.video.source),
-  uploadDate: site.video.uploadDate,
-  duration: site.video.duration,
-  inLanguage: 'pt-BR',
-  transcript: t.video.lines.join(' '),
-};
+const screenshots =
+  page === 'home'
+    ? await Promise.all(
+        (Object.keys(screens) as ScreenId[]).map(async (id) => {
+          const image = await getImage({ src: screens[id], width: 540, format: 'webp' });
+          return { url: new URL(image.src, Astro.site).href, caption: captions[id].caption };
+        }),
+      )
+    : [];
+const data = structuredData(locale, page, Astro.site!, screenshots);
 ---
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(video).replace(/</g, '\\u003c')}></script>
+{data && <script is:inline type="application/ld+json" set:html={serializeJsonLd(data)} />}

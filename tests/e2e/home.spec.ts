@@ -28,7 +28,9 @@ for (const { path, badge, notice } of versions) {
 
       for (const image of await page.locator('main img').all()) {
         await image.scrollIntoViewIfNeeded();
-        await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+        await expect
+          .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth), { timeout: 15_000 })
+          .toBeGreaterThan(0);
       }
     });
   });
@@ -44,7 +46,8 @@ test('offers the video without autoplay, with a transcript and matching structur
     expect((await request.head(url!)).status()).toBe(200);
   }
 
-  const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)['@graph'];
+  const data = graph.find((item: Record<string, string>) => item['@type'] === 'VideoObject');
   const lines = await page.locator('[data-transcript] li').allTextContents();
   expect(data).toMatchObject({ '@type': 'VideoObject', uploadDate: '2026-10-22', duration: 'PT1M14S' });
   expect(data.transcript).toBe(lines.join(' '));

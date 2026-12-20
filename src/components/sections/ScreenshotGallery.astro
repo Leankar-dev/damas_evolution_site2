@@ -20,7 +20,7 @@ const t = getDictionary(locale);
       {
         (Object.keys(screens) as ScreenId[]).map((screen) => (
           <li class="w-[14rem] max-w-[75vw] shrink-0 snap-start lg:w-auto lg:max-w-none">
-            <ScreenFigure locale={locale} screen={screen} />
+            <ScreenFigure locale={locale} screen={screen} sizes="(min-width: 64rem) 17rem, 14rem" />
           </li>
         ))
       }

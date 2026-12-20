@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { site } from '@/config/site';
 import { locales } from '@/i18n/config';
 import type { Page } from '@/i18n/utils';
-import { pageMetadata } from '@/lib/seo';
+import { pageMetadata, serializeJsonLd, structuredData } from '@/lib/seo';
 
 const origin = 'https://example.test';
 const pages: Page[] = ['home', 'rules', 'faq', 'support'];
@@ -37,5 +37,32 @@ describe('page metadata', () => {
 
     expect(ogLocale).toBe('en_US');
     expect(ogAlternateLocales).toEqual(['pt_BR', 'es_ES', 'fr_FR', 'it_IT']);
+  });
+});
+
+describe('structured data', () => {
+  const data = locales.flatMap((locale) => pages.map((page) => structuredData(locale, page, origin)));
+
+  it('never claims ratings, reviews or download counts', () => {
+    expect(JSON.stringify(data)).not.toMatch(/aggregateRating|ratingValue|review|interactionCount|downloadCount/i);
+  });
+
+  it('describes the free Android app and the video on the home page', () => {
+    expect(structuredData('en', 'home', origin)).toMatchObject({
+      '@graph': [
+        { '@type': 'MobileApplication', operatingSystem: 'Android', offers: { price: '0' } },
+        { '@type': 'VideoObject', duration: 'PT1M14S', thumbnailUrl: `${origin}/video/damas-evolution-poster.jpg` },
+      ],
+    });
+  });
+
+  it('exists only for the home page and the questions', () => {
+    expect(structuredData('it', 'faq', origin)).toMatchObject({ '@type': 'FAQPage', inLanguage: 'it' });
+    expect(structuredData('it', 'rules', origin)).toBeUndefined();
+    expect(structuredData('it', 'support', origin)).toBeUndefined();
+  });
+
+  it('cannot close the script element that carries it', () => {
+    expect(serializeJsonLd({ name: '</script>' })).not.toContain('<');
   });
 });

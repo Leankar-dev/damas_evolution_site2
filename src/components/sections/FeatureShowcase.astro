@@ -29,7 +29,13 @@ const features: { title: string; text: string; screens: ScreenId[]; wide: boolea
           <p class="max-w-[60ch]">{feature.text}</p>
           <div class="mt-auto flex flex-wrap items-start justify-center gap-4 md:justify-start">
             {feature.screens.map((screen) => (
-              <ScreenFigure locale={locale} screen={screen} numbered class="min-w-0 flex-1 basis-[8rem] max-w-[18rem]" />
+              <ScreenFigure
+                locale={locale}
+                screen={screen}
+                numbered
+                sizes={feature.screens.length > 1 ? '(min-width: 30rem) 18rem, 45vw' : '(min-width: 30rem) 18rem, 85vw'}
+                class="min-w-0 flex-1 basis-[8rem] max-w-[18rem]"
+              />
             ))}
           </div>
         </li>

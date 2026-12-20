@@ -9,10 +9,11 @@ interface Props {
   screen: ScreenId;
   numbered?: boolean;
   eager?: boolean;
+  sizes?: string;
   class?: string;
 }
 
-const { locale, screen, numbered = false, eager = false, class: className } = Astro.props;
+const { locale, screen, numbered = false, eager = false, sizes = '(min-width: 48rem) 22rem, 80vw', class: className } = Astro.props;
 const t = getDictionary(locale);
 const { alt, caption } = t.gallery.screens[screen];
 ---
@@ -24,7 +25,7 @@ const { alt, caption } = t.gallery.screens[screen];
       alt={alt}
       width={540}
       widths={[360, 540, 720]}
-      sizes="(min-width: 48rem) 22rem, 80vw"
+      sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : undefined}
       class="h-auto w-full"

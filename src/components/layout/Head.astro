@@ -20,7 +20,10 @@ const { title, noindex = false } = Astro.props;
 {noindex && <meta name="robots" content="noindex" />}
 <meta name="theme-color" content={themes.light.bg} media="(prefers-color-scheme: light)" data-scheme="light" />
 <meta name="theme-color" content={themes.dark.bg} media="(prefers-color-scheme: dark)" data-scheme="dark" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <style is:inline set:html={themeCss()}></style>
 <script is:inline set:html={themeInitScript}></script>
 <link rel="preload" as="font" type="font/woff2" href={literataBold} crossorigin />

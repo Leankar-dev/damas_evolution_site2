@@ -7,7 +7,7 @@ Website do **Damas Evolution**, jogo de damas brasileiras para Android, desenvol
 
 ## Estado
 
-Em desenvolvimento. Estão prontas, nos cinco idiomas, a página inicial (com o treino de regras, as telas do app e o vídeo), as páginas de regras, perguntas frequentes e suporte, e a página de erro 404. Faltam SEO, desempenho e a revisão final.
+Em desenvolvimento. Estão prontas, nos cinco idiomas, a página inicial (com o treino de regras, as telas do app e o vídeo), as páginas de regras, perguntas frequentes e suporte, e a página de erro 404. SEO e desempenho estão feitos. Faltam os testes finais, a publicação e a revisão dos textos.
 
 Endereço previsto: `damasevolution.leankar.dev`.
 
@@ -49,6 +49,8 @@ npx playwright install
 | `npm test` | testes de unidade |
 | `npm run test:e2e` | testes no Chromium, Firefox e WebKit; rode `npm run build` antes |
 | `npm run review` | gera em `docs/REVISAO_<idioma>.md` a planilha de revisão dos textos, mantendo o que já foi anotado |
+| `npm run og` | gera em `public/og/` a imagem de compartilhamento de cada idioma; rode ao mudar o texto do topo |
+| `npm run icons` | gera os ícones em `public/icons/` e o `favicon.ico` |
 
 O endereço público do site vem da variável `SITE_URL`. Sem ela, o build usa `http://localhost:4321`; no GitHub Actions, o build falha.
 

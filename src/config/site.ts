@@ -3,6 +3,7 @@ import type { Locale } from '@/i18n/config';
 export const site = {
   name: 'Damas Evolution',
   developer: 'Leankar.dev',
+  minimumAndroid: '7.0',
   developerUrl: 'https://leankar.dev',
   supportEmail: 'leankar.dev@gmail.com',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.leankar.damas_evolution',
