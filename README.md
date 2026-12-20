@@ -7,7 +7,7 @@ Website do **Damas Evolution**, jogo de damas brasileiras para Android, desenvol
 
 ## Estado
 
-Em planejamento. O repositório ainda não tem o código do site, então não há nada para instalar ou executar.
+Em desenvolvimento. A base do projeto está pronta, com uma página provisória em cada um dos cinco idiomas. O conteúdo e o visual ainda não foram implementados.
 
 Endereço previsto: `damasevolution.leankar.dev`.
 
@@ -22,16 +22,34 @@ Endereço previsto: `damasevolution.leankar.dev`.
 | Demais páginas | perguntas frequentes, suporte e 404 |
 | Qualidade | responsivo de 320 a 1440 px e acessibilidade WCAG 2.2 AA |
 
-## Tecnologia planejada
+## Tecnologia
 
 | Camada | Escolha |
 |---|---|
 | Site estático | [Astro](https://astro.build) e TypeScript |
 | Estilos | Tailwind CSS |
 | Testes | Vitest e Playwright |
-| Publicação | GitHub Pages, por GitHub Actions |
+| Publicação | GitHub Pages, por GitHub Actions (ainda não configurada) |
 
-As instruções de instalação, os comandos e a publicação entram neste arquivo junto com o código.
+## Instalação e comandos
+
+Requer Node 24 (ver `.nvmrc`).
+
+```bash
+npm ci
+npx playwright install
+```
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | servidor de desenvolvimento em `http://localhost:4321` |
+| `npm run check` | verificação de tipos |
+| `npm run build` | verificação de tipos e build em `dist/` |
+| `npm run preview` | serve o que está em `dist/` |
+| `npm test` | testes de unidade |
+| `npm run test:e2e` | testes no Chromium, Firefox e WebKit; rode `npm run build` antes |
+
+O endereço público do site vem da variável `SITE_URL`. Sem ela, o build usa `http://localhost:4321`; no GitHub Actions, o build falha.
 
 ## Convenções
 
