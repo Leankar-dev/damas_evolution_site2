@@ -1,0 +1,27 @@
+---
+import Section from '@/components/ui/Section.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<Section id="requirements" title={t.requirements.title}>
+  <dl class="max-w-[52rem] border-t border-border-quiet">
+    {
+      Object.values(t.requirements)
+        .filter((entry) => typeof entry !== 'string')
+        .map(({ term, value }) => (
+          <div class="grid gap-x-4 border-b border-border-quiet py-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
+            <dt class="font-heading font-semibold">{term}</dt>
+            <dd class="text-text-muted">{value}</dd>
+          </div>
+        ))
+    }
+  </dl>
+</Section>

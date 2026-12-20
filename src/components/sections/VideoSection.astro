@@ -1,0 +1,43 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import { site } from '@/config/site';
+import { defaultLocale, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<Section id="video" title={t.video.title}>
+  {locale !== defaultLocale && <p class="text-text-muted" data-portuguese-notice>{t.common.screensInPortuguese}</p>}
+  <div class="grid max-w-[52rem] gap-4">
+    <video
+      controls
+      playsinline
+      preload="none"
+      poster={site.video.poster}
+      width="1280"
+      height="720"
+      aria-label={t.video.name}
+      class="h-auto w-full border border-border bg-surface"
+    >
+      <source src={site.video.source} type="video/mp4" />
+      <a href={site.video.source}>{t.video.download}</a>
+    </video>
+    <details class="group border-b border-border-quiet">
+      <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 font-heading font-semibold [&::-webkit-details-marker]:hidden">
+        <span class="min-w-0 [overflow-wrap:anywhere]">{t.video.transcript}</span>
+        <Icon name="chevron" class="size-[20px] group-open:rotate-180" />
+      </summary>
+      <p class="pb-3 text-text-muted">{t.video.note}</p>
+      <ol class="grid max-w-[60ch] gap-2 pb-4" data-transcript>
+        {t.video.lines.map((line) => <li>{line}</li>)}
+      </ol>
+    </details>
+  </div>
+</Section>

@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { screens, type ScreenId } from '@/config/screens';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  screen: ScreenId;
+  numbered?: boolean;
+  eager?: boolean;
+  class?: string;
+}
+
+const { locale, screen, numbered = false, eager = false, class: className } = Astro.props;
+const t = getDictionary(locale);
+const { alt, caption } = t.gallery.screens[screen];
+---
+
+<figure class:list={['w-full', className]}>
+  <div class="border border-border bg-surface p-[8px]">
+    <Image
+      src={screens[screen]}
+      alt={alt}
+      width={540}
+      widths={[360, 540, 720]}
+      sizes="(min-width: 48rem) 22rem, 80vw"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      class="h-auto w-full"
+    />
+  </div>
+  <figcaption
+    class:list={['mt-3 border-t border-border-quiet pt-2 text-sm text-text-muted', { numbered }]}
+    data-label={numbered ? t.common.figure : undefined}
+  >
+    {caption}
+  </figcaption>
+</figure>

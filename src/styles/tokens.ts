@@ -68,7 +68,7 @@ export function themeCss(): string {
   const light = `color-scheme:light;${declarations(themes.light)}`;
   const dark = `color-scheme:dark;${declarations(themes.dark)}`;
   return [
-    `:root{${light}}`,
+    `:root{${light};--board-ink:${boardColors.markerInk};--board-ring:${boardColors.pieceRing}}`,
     `@media (prefers-color-scheme:dark){:root:not([data-theme='light']){${dark}}}`,
     `:root[data-theme='dark']{${dark}}`,
   ].join('');

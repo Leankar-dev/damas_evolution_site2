@@ -1,0 +1,37 @@
+---
+import Board from '@/components/ui/Board.astro';
+import Section from '@/components/ui/Section.astro';
+import { scenes } from '@/config/scenes';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, localizedPath } from '@/i18n/utils';
+import { describePosition } from '@/lib/board-text';
+import { createPosition } from '@/rules/board';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const position = createPosition(scenes.majority.setup);
+const rules = [t.rules.capture, t.rules.backward, t.rules.majority, t.rules.king];
+---
+
+<Section id="rules-summary" title={t.rules.title}>
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-2 md:gap-12">
+    <figure class="w-full max-w-[28rem] justify-self-center">
+      <Board position={position} label={describePosition(position, t.board)} />
+      <figcaption class="numbered mt-3 text-sm text-text-muted" data-label={t.common.diagram} data-count="diagram">
+        {t.rules.caption}
+      </figcaption>
+    </figure>
+    <div class="flex flex-col items-start gap-4">
+      <ul class="w-full border-t border-border-quiet">
+        {rules.map((rule) => <li class="border-b border-border-quiet py-3">{rule}</li>)}
+      </ul>
+      <a href={localizedPath(locale, 'rules')} class="inline-flex min-h-[44px] items-center font-semibold text-accent underline underline-offset-4">
+        {t.rules.more}
+      </a>
+    </div>
+  </div>
+</Section>

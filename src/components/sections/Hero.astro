@@ -1,0 +1,27 @@
+---
+import PlayStoreBadge from '@/components/ui/PlayStoreBadge.astro';
+import ScreenFigure from '@/components/ui/ScreenFigure.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<div class="container-page grid grid-cols-[minmax(0,1fr)] gap-8 py-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16 lg:py-16">
+  <div class="grid content-center justify-items-start gap-4">
+    <h1>{t.hero.title}</h1>
+    <p class="max-w-[34ch] text-lg text-text-muted">{t.hero.lead}</p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <PlayStoreBadge locale={locale} />
+      <a href="#trainer" class="inline-flex min-h-[44px] items-center font-semibold text-accent underline underline-offset-4">
+        {t.hero.tryRules}
+      </a>
+    </div>
+  </div>
+  <ScreenFigure locale={locale} screen="game2d" numbered eager class="mx-auto max-w-[22rem] lg:justify-self-end" />
+</div>

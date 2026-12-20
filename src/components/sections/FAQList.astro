@@ -1,0 +1,40 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, localizedPath } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const questions = [
+  { question: t.faq.internetQuestion, answer: t.faq.internetAnswer },
+  { question: t.faq.adsQuestion, answer: t.faq.adsAnswer },
+  { question: t.faq.captureQuestion, answer: t.faq.captureAnswer },
+];
+---
+
+<Section id="faq" title={t.faq.title}>
+  <div class="max-w-[52rem] border-t border-border">
+    {
+      questions.map(({ question, answer }) => (
+        <details class="group border-b border-border-quiet">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 font-heading font-semibold [&::-webkit-details-marker]:hidden">
+            <span class="min-w-0 [overflow-wrap:anywhere]">{question}</span>
+            <Icon name="chevron" class="size-[20px] group-open:rotate-180" />
+          </summary>
+          <p class="max-w-[60ch] pb-4">{answer}</p>
+        </details>
+      ))
+    }
+  </div>
+  <a
+    href={localizedPath(locale, 'faq')}
+    class="inline-flex min-h-[44px] items-center justify-self-start font-semibold text-accent underline underline-offset-4"
+  >
+    {t.faq.more}
+  </a>
+</Section>

@@ -1,0 +1,29 @@
+---
+import ScreenFigure from '@/components/ui/ScreenFigure.astro';
+import Section from '@/components/ui/Section.astro';
+import { screens, type ScreenId } from '@/config/screens';
+import { defaultLocale, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<Section id="gallery" title={t.gallery.title}>
+  {locale !== defaultLocale && <p class="text-text-muted" data-portuguese-notice>{t.common.screensInPortuguese}</p>}
+  <div role="region" aria-label={t.gallery.region} tabindex="0" class="overflow-x-auto pb-3 lg:overflow-visible">
+    <ul class="flex snap-x gap-4 lg:grid lg:grid-cols-4 lg:items-start lg:gap-6">
+      {
+        (Object.keys(screens) as ScreenId[]).map((screen) => (
+          <li class="w-[14rem] max-w-[75vw] shrink-0 snap-start lg:w-auto lg:max-w-none">
+            <ScreenFigure locale={locale} screen={screen} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>

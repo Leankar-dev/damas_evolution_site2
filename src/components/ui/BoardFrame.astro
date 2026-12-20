@@ -1,0 +1,19 @@
+---
+import { boardColors } from '@/styles/tokens';
+
+const files = [...'abcdefgh'];
+const ranks = [...'87654321'];
+---
+
+<div
+  class="grid w-full max-w-[28rem] grid-cols-[16px_minmax(0,1fr)] rounded-[6px] bg-board-frame pt-[6px] pr-[6px]"
+  style={`color:${boardColors.coordinates}`}
+>
+  <div class="grid grid-rows-8 text-center text-[11px] leading-none" aria-hidden="true">
+    {ranks.map((rank) => <span class="self-center">{rank}</span>)}
+  </div>
+  <div class="aspect-square"><slot /></div>
+  <div class="col-start-2 grid h-[16px] grid-cols-8 text-center text-[11px] leading-[16px]" aria-hidden="true">
+    {files.map((file) => <span>{file}</span>)}
+  </div>
+</div>

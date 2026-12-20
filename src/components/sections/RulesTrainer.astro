@@ -1,0 +1,149 @@
+---
+import Board from '@/components/ui/Board.astro';
+import BoardFrame from '@/components/ui/BoardFrame.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import { sceneIds, scenes } from '@/config/scenes';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+import { cellArt, cellSize, squareFill } from '@/lib/board-art';
+import { boardRows, describePosition, describeSquare } from '@/lib/board-text';
+import { createPosition } from '@/rules/board';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const first = createPosition(scenes[sceneIds[0]].setup);
+const quietButton =
+  'inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-border px-4 font-semibold hover:bg-surface disabled:cursor-default disabled:opacity-50';
+const tones = [
+  { tone: 'right', icon: 'check' },
+  { tone: 'wrong', icon: 'close' },
+  { tone: 'info', icon: 'info' },
+] as const;
+---
+
+<Section id="trainer" title={t.trainer.title}>
+  <p class="max-w-[60ch]">{t.trainer.intro}</p>
+
+  <div
+    class="hidden grid-cols-[minmax(0,1fr)] gap-4 js:grid md:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-12"
+    data-trainer
+    data-text={JSON.stringify({ ...t.trainer, squares: t.board })}
+  >
+    <div class="grid gap-3 md:col-start-2">
+      <ol class="flex flex-wrap gap-2" aria-label={t.trainer.steps}>
+        {
+          sceneIds.map((_, index) => (
+            <li>
+              <button
+                type="button"
+                data-step={index}
+                aria-label={t.trainer.stepLabel.replace('{number}', String(index + 1)).replace('{total}', String(sceneIds.length))}
+                aria-current={index === 0 ? 'step' : undefined}
+                class="size-[44px] cursor-pointer rounded-md border border-border font-semibold aria-[current=step]:border-button aria-[current=step]:bg-button aria-[current=step]:text-on-button"
+              >
+                {index + 1}
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+      <h3 data-scene-title>{t.trainer.scenes[sceneIds[0]].title}</h3>
+      <p>{t.trainer.turn}</p>
+    </div>
+
+    <div class="md:col-start-1 md:row-span-2 md:row-start-1">
+      <BoardFrame>
+        <div role="grid" aria-label={t.trainer.board} class="grid size-full grid-rows-8">
+          {
+            boardRows.map((row) => (
+              <div role="row" class="grid grid-cols-8">
+                {row.map((square) => (
+                  <div role="gridcell">
+                    <button
+                      type="button"
+                      data-square={square}
+                      tabindex={square === 0 ? 0 : -1}
+                      aria-label={describeSquare(square, first.board[square], undefined, t.board)}
+                      class="board-cell block aspect-square w-full cursor-pointer"
+                      style={`background:${squareFill(square)}`}
+                    >
+                      <svg viewBox={`0 0 ${cellSize} ${cellSize}`} class="block size-full" aria-hidden="true">
+                        <Fragment set:html={cellArt(first.board[square])} />
+                      </svg>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </BoardFrame>
+    </div>
+
+    <div class="grid content-start gap-3 md:col-start-2">
+      <div role="status" class="min-h-[7rem]">
+        {
+          tones.map(({ tone, icon }) => (
+            <div
+              data-tone={tone}
+              hidden
+              class:list={[
+                'grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 rounded-md border border-l-[6px] border-current px-4 py-3',
+                { 'text-success': tone === 'right', 'text-error': tone === 'wrong', 'text-text-muted': tone === 'info' },
+              ]}
+            >
+              <Icon name={icon} class="row-span-2 mt-[2px] size-[20px]" />
+              <strong data-feedback-title />
+              <p class="text-text" data-feedback-text />
+            </div>
+          ))
+        }
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" class={quietButton} data-action="hint">{t.trainer.hint}</button>
+        <button type="button" class={quietButton} data-action="restart">{t.trainer.restart}</button>
+        <button type="button" class={quietButton} data-action="next">{t.trainer.next}</button>
+      </div>
+      <div class="grid justify-items-start gap-2" data-finished hidden>
+        <h3>{t.trainer.finishedTitle}</h3>
+        <p>{t.trainer.finishedText}</p>
+        <a
+          href={site.playStoreUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex min-h-[44px] items-center rounded-md bg-button px-4 font-semibold text-on-button hover:bg-button-hover"
+        >
+          {t.header.download}
+          <span class="sr-only">({t.a11y.opensInNewTab})</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <ol class="grid gap-10 js:hidden md:grid-cols-2 lg:grid-cols-3" data-trainer-static>
+    {
+      sceneIds.map((id) => {
+        const position = createPosition(scenes[id].setup);
+        return (
+          <li class="grid content-start gap-3">
+            <h3>{t.trainer.scenes[id].title}</h3>
+            <Board position={position} label={describePosition(position, t.board)} />
+            <p>{t.trainer.scenes[id].answer}</p>
+          </li>
+        );
+      })
+    }
+  </ol>
+</Section>
+
+<script>
+  import { mountTrainer } from '@/trainer/ui';
+
+  document.querySelectorAll<HTMLElement>('[data-trainer]').forEach(mountTrainer);
+</script>

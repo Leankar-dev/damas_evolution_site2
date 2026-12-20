@@ -1,0 +1,27 @@
+---
+import { cellArt, cellSize, squareFill } from '@/lib/board-art';
+import { boardRows } from '@/lib/board-text';
+import type { Position } from '@/rules/types';
+import BoardFrame from './BoardFrame.astro';
+
+interface Props {
+  position: Position;
+  label: string;
+}
+
+const { position, label } = Astro.props;
+const drawing = boardRows
+  .flatMap((row, y) =>
+    row.map(
+      (square, x) =>
+        `<g transform="translate(${x * cellSize} ${y * cellSize})"><rect width="${cellSize}" height="${cellSize}" fill="${squareFill(square)}"/>${cellArt(position.board[square])}</g>`,
+    ),
+  )
+  .join('');
+---
+
+<BoardFrame>
+  <svg viewBox={`0 0 ${cellSize * 8} ${cellSize * 8}`} role="img" aria-label={label} class="block size-full">
+    <Fragment set:html={drawing} />
+  </svg>
+</BoardFrame>

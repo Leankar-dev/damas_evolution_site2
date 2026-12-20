@@ -1,4 +1,16 @@
 ---
+import JsonLd from '@/components/layout/JsonLd.astro';
+import About from '@/components/sections/About.astro';
+import DownloadCTA from '@/components/sections/DownloadCTA.astro';
+import FAQList from '@/components/sections/FAQList.astro';
+import FeatureShowcase from '@/components/sections/FeatureShowcase.astro';
+import Hero from '@/components/sections/Hero.astro';
+import PrivacySummary from '@/components/sections/PrivacySummary.astro';
+import Requirements from '@/components/sections/Requirements.astro';
+import RulesSummary from '@/components/sections/RulesSummary.astro';
+import RulesTrainer from '@/components/sections/RulesTrainer.astro';
+import ScreenshotGallery from '@/components/sections/ScreenshotGallery.astro';
+import VideoSection from '@/components/sections/VideoSection.astro';
 import { site } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { getLocalePaths } from '@/i18n/utils';
@@ -10,7 +22,16 @@ const { locale } = Astro.props as { locale: Locale };
 ---
 
 <BaseLayout locale={locale} page="home" title={site.name}>
-  <div class="container-page py-8">
-    <h1>{site.name}</h1>
-  </div>
+  <Hero locale={locale} />
+  <RulesTrainer locale={locale} />
+  <FeatureShowcase locale={locale} />
+  <RulesSummary locale={locale} />
+  <PrivacySummary locale={locale} />
+  <ScreenshotGallery locale={locale} />
+  <VideoSection locale={locale} />
+  <Requirements locale={locale} />
+  <About locale={locale} />
+  <FAQList locale={locale} />
+  <DownloadCTA locale={locale} />
+  <JsonLd locale={locale} />
 </BaseLayout>

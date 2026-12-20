@@ -1,0 +1,28 @@
+---
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+
+const video = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: t.video.name,
+  description: t.video.description,
+  thumbnailUrl: absolute(site.video.poster),
+  contentUrl: absolute(site.video.source),
+  uploadDate: site.video.uploadDate,
+  duration: site.video.duration,
+  inLanguage: 'pt-BR',
+  transcript: t.video.lines.join(' '),
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(video).replace(/</g, '\\u003c')}></script>

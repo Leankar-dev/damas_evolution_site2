@@ -7,6 +7,12 @@ export const site = {
   supportEmail: 'leankar.dev@gmail.com',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.leankar.damas_evolution',
   privacyUrl: 'https://leankar-dev.github.io/damas_evolution_privacy_policy/',
+  video: {
+    source: '/video/damas-evolution.mp4',
+    poster: '/video/damas-evolution-poster.jpg',
+    uploadDate: '2026-10-22',
+    duration: 'PT1M14S',
+  },
 } as const;
 
 export const mainSitePaths: Record<Locale, string> = {
