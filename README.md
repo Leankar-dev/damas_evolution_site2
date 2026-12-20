@@ -72,6 +72,39 @@ Para publicar em um repositório:
 
 O workflow não usa segredos. Sem `SITE_URL`, só os testes rodam.
 
+## Paridade com o app
+
+O site descreve o app: cópia das regras, telas, vídeo e textos. A cada versão nova do app, confira antes de publicar. Última conferência: 2026-12-20, app 1.1.0, política de 5 de dezembro de 2026.
+
+| O que conferir | No app | No site |
+|---|---|---|
+| Versão | `pubspec.yaml` e a ficha da Play | capturas, vídeo, transcrição e perguntas frequentes |
+| Regras do motor | `game_engine_impl.dart`, `draw_rules.dart`, `short_ending.dart` e o teste de perft | `src/rules/`, `src/config/scenes.ts`, números de `tests/unit/rules.test.ts`, página de regras e FAQ em `src/i18n/` |
+| Política de privacidade | data e âncoras da página publicada | `src/config/site.ts`, seção de privacidade e perguntas sobre anúncios |
+| Anúncios e consentimento | `ads_constants.dart`, caixa de consentimento e Configurações > Anúncios | privacidade, FAQ e requisitos |
+| Android mínimo e permissões | build de release | `minimumAndroid` em `src/config/site.ts` e requisitos |
+| Capturas | telas que mudaram | `src/assets/screens/`, `src/assets/ORIGIN.md`, legendas e texto alternativo |
+| Vídeo | gravação nova | `public/video/`, `video` em `src/config/site.ts` e transcrição |
+| Idiomas e nomes de menu | arquivos `.arb` | `src/i18n/` |
+| Cores | `app_colors.dart` | `src/styles/tokens.ts` |
+| Frases proibidas | recursos novos, compras ou outras plataformas | `tests/forbidden.ts` |
+
+Regras que não mudam sem conferir o app:
+
+- Nada de "sem anúncios", "100% offline" ou "não coleta dados".
+- O tabuleiro 3D aparece só parado, até o app ser conferido em movimento.
+- Só a plataforma publicada é citada, sem "em breve".
+
+Depois de ajustar:
+
+```bash
+npm test
+npm run build
+npm run test:e2e
+```
+
+Se o topo da página inicial mudar, rode `npm run og`. Se algum texto mudar, rode `npm run review` e revise os cinco idiomas.
+
 ## Convenções
 
 - Commits em [Conventional Commits](https://www.conventionalcommits.org/pt-br/), em português.
