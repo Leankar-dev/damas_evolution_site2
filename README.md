@@ -1,0 +1,40 @@
+# Damas Evolution: website
+
+Website do **Damas Evolution**, jogo de damas brasileiras para Android, desenvolvido por [Leankar.dev](https://leankar.dev).
+
+- [Baixar na Google Play](https://play.google.com/store/apps/details?id=dev.leankar.damas_evolution)
+- [Política de privacidade do app](https://leankar-dev.github.io/damas_evolution_privacy_policy/)
+
+## Estado
+
+Em planejamento. O repositório ainda não tem o código do site, então não há nada para instalar ou executar.
+
+Endereço previsto: `damasevolution.leankar.dev`.
+
+## O que está previsto
+
+| Área | Descrição |
+|---|---|
+| Idiomas | português do Brasil, inglês, espanhol, francês e italiano |
+| Temas | automático, claro e escuro |
+| Regras | guia das damas brasileiras como o app as implementa, com diagramas |
+| Treino de regras | posições curtas em que o visitante encontra o lance certo |
+| Demais páginas | perguntas frequentes, suporte e 404 |
+| Qualidade | responsivo de 320 a 1440 px e acessibilidade WCAG 2.2 AA |
+
+## Tecnologia planejada
+
+| Camada | Escolha |
+|---|---|
+| Site estático | [Astro](https://astro.build) e TypeScript |
+| Estilos | Tailwind CSS |
+| Testes | Vitest e Playwright |
+| Publicação | GitHub Pages, por GitHub Actions |
+
+As instruções de instalação, os comandos e a publicação entram neste arquivo junto com o código.
+
+## Convenções
+
+- Commits em [Conventional Commits](https://www.conventionalcommits.org/pt-br/), em português.
+- Nomes no código em inglês; só o texto visível é traduzido.
+- Código sem comentários: nomes claros carregam o significado.
