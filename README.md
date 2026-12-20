@@ -7,7 +7,7 @@ Website do **Damas Evolution**, jogo de damas brasileiras para Android, desenvol
 
 ## Estado
 
-Em desenvolvimento. Estão prontas, nos cinco idiomas, a página inicial (com o treino de regras, as telas do app e o vídeo), as páginas de regras, perguntas frequentes e suporte, e a página de erro 404. SEO e desempenho estão feitos. Faltam os testes finais, a publicação e a revisão dos textos.
+Em desenvolvimento. Estão prontas, nos cinco idiomas, a página inicial (com o treino de regras, as telas do app e o vídeo), as páginas de regras, perguntas frequentes e suporte, e a página de erro 404. SEO e desempenho estão feitos. Os testes passam no Windows e em Linux. Faltam a publicação e a revisão dos textos.
 
 Endereço previsto: `damasevolution.leankar.dev`.
 
@@ -47,7 +47,8 @@ npx playwright install
 | `npm run build` | verificação de tipos e build em `dist/` |
 | `npm run preview` | serve o que está em `dist/` |
 | `npm test` | testes de unidade |
-| `npm run test:e2e` | testes no Chromium, Firefox e WebKit; rode `npm run build` antes |
+| `npm run test:e2e` | testes no Chromium, Firefox e WebKit e jornada em três perfis de celular e tablet; rode `npm run build` antes |
+| `npm run test:linux` | build e todos os testes num contêiner Linux, como no GitHub; precisa do Docker ligado |
 | `npm run review` | gera em `docs/REVISAO_<idioma>.md` a planilha de revisão dos textos, mantendo o que já foi anotado |
 | `npm run og` | gera em `public/og/` a imagem de compartilhamento de cada idioma; rode ao mudar o texto do topo |
 | `npm run icons` | gera os ícones em `public/icons/` e o `favicon.ico` |

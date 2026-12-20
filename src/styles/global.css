@@ -117,6 +117,43 @@
     background: conic-gradient(var(--color-accent) 25%, transparent 0 50%, var(--color-accent) 0 75%, transparent 0);
   }
 
+  .button {
+    display: inline-flex;
+    min-height: 44px;
+    max-width: 100%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .button-primary {
+    background: var(--color-button);
+    color: var(--color-on-button);
+  }
+
+  .button-primary:hover {
+    background: var(--color-button-hover);
+  }
+
+  .button-quiet {
+    border-color: var(--color-border);
+  }
+
+  .button-quiet:hover {
+    background: var(--color-surface);
+  }
+
+  .button:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
   .board-cell:focus-visible {
     position: relative;
     outline: 3px solid var(--board-ink);

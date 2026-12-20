@@ -37,10 +37,10 @@ const blocks = locales.map((locale) => {
             <img src={appSymbol} alt="" width="96" height="66" />
             <h1 id={`not-found-${locale}`}>{t.notFound.title}</h1>
             <div class="flex flex-wrap justify-center gap-3">
-              <a href={localizedPath(locale, 'home')} class="inline-flex min-h-[44px] items-center rounded-md bg-button px-4 font-semibold text-on-button hover:bg-button-hover">
+              <a href={localizedPath(locale, 'home')} class="button button-primary">
                 {t.notFound.home}
               </a>
-              <a href={localizedPath(locale, 'faq')} class="inline-flex min-h-[44px] items-center rounded-md border border-border px-4 font-semibold hover:bg-surface">
+              <a href={localizedPath(locale, 'faq')} class="button button-quiet">
                 {t.notFound.faq}
               </a>
             </div>

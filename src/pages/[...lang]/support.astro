@@ -22,7 +22,7 @@ const mailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent(t.suppo
     <ol class="w-full max-w-[52rem] list-inside list-decimal border-t border-border-quiet">
       {t.support.include.map((item) => <li class="border-b border-border-quiet py-3">{item}</li>)}
     </ol>
-    <a href={mailto} class="inline-flex min-h-[44px] items-center rounded-md bg-button px-4 font-semibold text-on-button hover:bg-button-hover" data-support-button>
+    <a href={mailto} class="button button-primary" data-support-button>
       {t.support.button}
     </a>
     <p class="text-text-muted [overflow-wrap:anywhere]">{site.supportEmail}</p>

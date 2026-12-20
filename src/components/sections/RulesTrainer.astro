@@ -18,8 +18,6 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDictionary(locale);
 const first = createPosition(scenes[sceneIds[0]].setup);
-const quietButton =
-  'inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-border px-4 font-semibold hover:bg-surface disabled:cursor-default disabled:opacity-50';
 const ruleLink = 'inline-flex min-h-[44px] items-center justify-self-start text-accent underline underline-offset-4';
 const tones = [
   { tone: 'right', icon: 'check' },
@@ -110,9 +108,9 @@ const tones = [
         }
       </div>
       <div class="flex flex-wrap gap-3">
-        <button type="button" class={quietButton} data-action="hint">{t.trainer.hint}</button>
-        <button type="button" class={quietButton} data-action="restart">{t.trainer.restart}</button>
-        <button type="button" class={quietButton} data-action="next">{t.trainer.next}</button>
+        <button type="button" class="button button-quiet" data-action="hint">{t.trainer.hint}</button>
+        <button type="button" class="button button-quiet" data-action="restart">{t.trainer.restart}</button>
+        <button type="button" class="button button-quiet" data-action="next">{t.trainer.next}</button>
       </div>
       <div class="grid justify-items-start gap-2" data-finished hidden>
         <h3>{t.trainer.finishedTitle}</h3>
@@ -121,7 +119,7 @@ const tones = [
           href={site.playStoreUrl}
           target="_blank"
           rel="noopener"
-          class="inline-flex min-h-[44px] items-center rounded-md bg-button px-4 font-semibold text-on-button hover:bg-button-hover"
+          class="button button-primary"
         >
           {t.header.download}
           <span class="sr-only">({t.a11y.opensInNewTab})</span>

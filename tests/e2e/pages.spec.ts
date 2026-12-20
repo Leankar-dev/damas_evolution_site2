@@ -31,7 +31,7 @@ for (const version of versions) {
       });
 
       test('does not scroll sideways on narrow screens or with large text', async ({ page }) => {
-        for (const width of [320, 768, 1440]) {
+        for (const width of [320, 768, 1024, 1440]) {
           await page.setViewportSize({ width, height: 700 });
           await page.goto(path);
           expect(await overflow(page)).toBe(0);
