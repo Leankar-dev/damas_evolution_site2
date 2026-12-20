@@ -7,11 +7,11 @@ Website do **Damas Evolution**, jogo de damas brasileiras para Android, desenvol
 
 ## Estado
 
-Em desenvolvimento. Estão prontas, nos cinco idiomas, a página inicial (com o treino de regras, as telas do app e o vídeo), as páginas de regras, perguntas frequentes e suporte, e a página de erro 404. SEO e desempenho estão feitos. Os testes passam no Windows e em Linux. Faltam a publicação e a revisão dos textos.
+Em desenvolvimento. Estão prontas, nos cinco idiomas, a página inicial (com o treino de regras, as telas do app e o vídeo), as páginas de regras, perguntas frequentes e suporte, e a página de erro 404. SEO e desempenho estão feitos. Os testes passam no Windows e em Linux, e o workflow de publicação está preparado. Faltam a revisão dos textos e a publicação.
 
 Endereço previsto: `damasevolution.leankar.dev`.
 
-## O que está previsto
+## O que o site tem
 
 | Área | Descrição |
 |---|---|
@@ -29,7 +29,7 @@ Endereço previsto: `damasevolution.leankar.dev`.
 | Site estático | [Astro](https://astro.build) e TypeScript |
 | Estilos | Tailwind CSS |
 | Testes | Vitest e Playwright |
-| Publicação | GitHub Pages, por GitHub Actions (ainda não configurada) |
+| Publicação | GitHub Pages, por GitHub Actions |
 
 ## Instalação e comandos
 
@@ -54,6 +54,25 @@ npx playwright install
 | `npm run icons` | gera os ícones em `public/icons/` e o `favicon.ico` |
 
 O endereço público do site vem da variável `SITE_URL`. Sem ela, o build usa `http://localhost:4321`; no GitHub Actions, o build falha.
+
+## Publicação
+
+O workflow `.github/workflows/deploy.yml` tem três etapas:
+
+| Etapa | Quando roda | O que faz |
+|---|---|---|
+| Testes | push e pull request na `main`, ou manualmente | testes de unidade, build e testes no navegador |
+| Build de publicação | só na `main`, com a variável `SITE_URL` definida | gera o site com o endereço público |
+| Publicação | depois do build | envia o site ao GitHub Pages |
+
+Para publicar em um repositório:
+
+1. Em **Settings → Pages**, escolha **GitHub Actions** como fonte.
+2. Informe o domínio próprio na mesma tela e crie o registro `CNAME` no DNS.
+3. Em **Settings → Secrets and variables → Actions → Variables**, crie `SITE_URL` com o endereço público.
+4. Rode o workflow e, com o certificado emitido, ative **Enforce HTTPS**.
+
+O workflow não usa segredos. Sem `SITE_URL`, só os testes rodam.
 
 ## Convenções
 
